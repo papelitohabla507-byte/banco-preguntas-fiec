@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco de 200 Preguntas — UP FIEC | Tecnología y Hardware</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.10) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Barra superior institucional -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-600/20 shrink-0">
+          <!-- Icono SVG de microchip -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-white tracking-tight truncate">UP · FIEC — Tecnología y Hardware</h1>
+          <p class="text-xs text-slate-400 truncate">Banco Oficial de 200 Preguntas de Estudio</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="header-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-300 border border-blue-500/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          200 Preguntas
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. PANTALLA DE INICIO / CONFIGURACIÓN ==================== -->
+    <section id="screen-start" class="fade-in space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 mb-3">
+              Universidad de Panamá · Facultad de Informática, Electrónica y Comunicación
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Simulador de Estudio y Examen
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-1.5 max-w-2xl">
+              Practica con las 200 preguntas de opción múltiple del temario completo, con clave oficial y justificación detallada de cada respuesta.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-3 shrink-0">
+            <div class="text-right">
+              <p class="text-xs text-slate-400">Disponibles con filtro</p>
+              <p id="available-count" class="text-2xl font-extrabold text-blue-400">200</p>
+            </div>
+            <div class="w-px h-8 bg-slate-800"></div>
+            <div class="text-xs text-slate-400 leading-tight">
+              <div>80 Básico</div>
+              <div>80 Intermedio</div>
+              <div>40 Avanzado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario de configuración -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Selector de Tema -->
+          <div class="space-y-2">
+            <label for="select-topic" class="block text-sm font-semibold text-slate-200">
+              1. Tema del banco
+            </label>
+            <select id="select-topic" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-slate-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+              <option value="all">Todos los temas (Preguntas 1–200)</option>
+              <option value="1">Tema 1: Hardware de computadoras (1–40)</option>
+              <option value="2">Tema 2: Tecnologías de redes y conectividad (41–80)</option>
+              <option value="3">Tema 3: Tecnologías y hardware en la nube (81–120)</option>
+              <option value="4">Tema 4: Fundamentos de seguridad de hardware informático (121–160)</option>
+              <option value="5">Tema 5: Comercio electrónico y tecnologías emergentes (161–200)</option>
+            </select>
+          </div>
+
+          <!-- Selector de Dificultad -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-slate-200">
+              2. Nivel de dificultad
+            </label>
+            <div id="diff-group" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" data-diff="all" class="diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20">
+                Todos
+              </button>
+              <button type="button" data-diff="0" class="diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/60 hover:text-emerald-300">
+                Básico
+              </button>
+              <button type="button" data-diff="1" class="diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500/60 hover:text-amber-300">
+                Intermedio
+              </button>
+              <button type="button" data-diff="2" class="diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-rose-500/60 hover:text-rose-300">
+                Avanzado
+              </button>
+            </div>
+          </div>
+
+          <!-- Selector de Modo de Juego -->
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-semibold text-slate-200">
+              3. Modo de juego
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-mode="study" class="mode-btn text-left p-4 rounded-xl border-2 transition border-blue-500 bg-blue-500/10">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-white text-sm sm:text-base">Modo Estudio</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold">Recomendado</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Muestra inmediatamente si acertaste o fallaste junto con la justificación oficial del documento.
+                </p>
+              </button>
+              <button type="button" data-mode="exam" class="mode-btn text-left p-4 rounded-xl border-2 transition border-slate-700 bg-slate-900/70 hover:border-slate-600">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-bold text-white text-sm sm:text-base">Modo Examen</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">Evaluación</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Oculta las respuestas correctas durante la partida y presenta tu calificación y revisión al finalizar.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cantidad de preguntas -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-slate-200">
+              4. Cantidad de preguntas
+            </label>
+            <div id="count-group" class="grid grid-cols-4 gap-2">
+              <button type="button" data-count="10" class="count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50">10</button>
+              <button type="button" data-count="20" class="count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20">20</button>
+              <button type="button" data-count="40" class="count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50">40</button>
+              <button type="button" data-count="all" class="count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50">Todas</button>
+            </div>
+          </div>
+
+          <!-- Orden de preguntas -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-slate-200">
+              5. Orden de las preguntas
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-order="random" class="order-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20">
+                Aleatorio
+              </button>
+              <button type="button" data-order="sequential" class="order-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50">
+                Secuencial
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Iniciar -->
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p id="start-summary" class="text-xs sm:text-sm text-slate-400">
+            Se jugarán <strong class="text-white">20 preguntas</strong> en <strong class="text-blue-400">Modo Estudio</strong> (orden aleatorio).
+          </p>
+          <button id="btn-start" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-blue-600/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span>Comenzar partida</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas informativas de los 5 temas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="glass-card rounded-xl p-4">
+          <span class="text-xs font-bold text-blue-400">TEMA 1</span>
+          <h3 class="text-sm font-semibold text-white mt-1">Hardware de computadoras</h3>
+          <p class="text-xs text-slate-400 mt-1">Preguntas 1–40</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <span class="text-xs font-bold text-cyan-400">TEMA 2</span>
+          <h3 class="text-sm font-semibold text-white mt-1">Redes y conectividad</h3>
+          <p class="text-xs text-slate-400 mt-1">Preguntas 41–80</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <span class="text-xs font-bold text-indigo-400">TEMA 3</span>
+          <h3 class="text-sm font-semibold text-white mt-1">Tecnologías en la nube</h3>
+          <p class="text-xs text-slate-400 mt-1">Preguntas 81–120</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <span class="text-xs font-bold text-emerald-400">TEMA 4</span>
+          <h3 class="text-sm font-semibold text-white mt-1">Seguridad informática</h3>
+          <p class="text-xs text-slate-400 mt-1">Preguntas 121–160</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <span class="text-xs font-bold text-amber-400">TEMA 5</span>
+          <h3 class="text-sm font-semibold text-white mt-1">E-commerce y emergentes</h3>
+          <p class="text-xs text-slate-400 mt-1">Preguntas 161–200</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PANTALLA DE JUEGO ==================== -->
+    <section id="screen-game" class="hidden fade-in space-y-5">
+      <!-- Barra de estado del juego -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button id="btn-back-menu" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Menú
+            </button>
+            <span id="game-mode-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/25">
+              Modo Estudio
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
+            <div class="text-slate-300">
+              Pregunta <span id="stat-progress" class="text-white font-bold">1 / 20</span>
+            </div>
+            <div id="stat-study-metrics" class="flex items-center gap-3">
+              <span class="text-emerald-400" title="Aciertos">✓ <span id="stat-correct">0</span></span>
+              <span class="text-rose-400" title="Errores">✕ <span id="stat-wrong">0</span></span>
+              <span class="text-amber-400" title="Racha actual">🔥 <span id="stat-streak">0</span></span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">
+              Pts: <span id="stat-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de la pregunta -->
+      <div class="glass-card rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6">
+        <!-- Etiquetas de Tema, Número oficial y Dificultad -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-topic-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">
+              Tema 1 · Hardware de computadoras
+            </span>
+            <span id="q-official-num" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-400 border border-slate-800">
+              Pregunta #1
+            </span>
+          </div>
+          <span id="q-diff-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border">
+            Básico
+          </span>
+        </div>
+
+        <!-- Enunciado -->
+        <h2 id="q-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+          Cargando pregunta...
+        </h2>
+
+        <!-- Opciones A, B, C, D -->
+        <div id="options-container" class="space-y-3">
+          <!-- Generado dinámicamente -->
+        </div>
+
+        <!-- Cuadro de justificación (Modo Estudio) -->
+        <div id="justification-box" class="hidden rounded-xl p-4 sm:p-5 border transition-all fade-in">
+          <div class="flex items-start gap-3">
+            <div id="just-icon" class="mt-0.5 shrink-0"></div>
+            <div class="space-y-1">
+              <p id="just-title" class="text-sm font-bold"></p>
+              <p id="just-text" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón Siguiente -->
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <p class="text-xs text-slate-500 hidden sm:block">
+            Atajos: teclas <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">A</kbd>-<kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">D</kbd> para responder, <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Enter</kbd> para avanzar.
+          </p>
+          <button id="btn-next" type="button" disabled class="w-full sm:w-auto ml-auto px-7 py-3 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20">
+            <span id="btn-next-label">Siguiente pregunta</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PANTALLA DE RESULTADOS ==================== -->
+    <section id="screen-results" class="hidden fade-in space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl text-center space-y-6">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border border-blue-500/30 mx-auto">
+          <span id="res-grade" class="text-4xl font-extrabold text-cyan-300">A</span>
+        </div>
+
+        <div>
+          <h2 id="res-title" class="text-2xl sm:text-3xl font-extrabold text-white">¡Partida completada!</h2>
+          <p id="res-subtitle" class="text-slate-400 text-sm sm:text-base mt-1">Resumen de tu desempeño en el banco de preguntas.</p>
+        </div>
+
+        <!-- Métricas -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Porcentaje</p>
+            <p id="res-percent" class="text-2xl font-extrabold text-blue-400 mt-1">0%</p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Aciertos</p>
+            <p id="res-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0 / 0</p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Puntaje</p>
+            <p id="res-score" class="text-2xl font-extrabold text-cyan-400 mt-1">0</p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Mejor racha</p>
+            <p id="res-streak" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="btn-retry-missed" type="button" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="btn-retry-missed-label">Repasar preguntas falladas</span>
+          </button>
+          <button id="btn-new-game" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-blue-600/25 transition">
+            Nueva partida
+          </button>
+        </div>
+      </div>
+
+      <!-- Revisión desplegable de preguntas respondidas -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold text-white">Revisión detallada</h3>
+            <p class="text-xs text-slate-400">Haz clic en cualquier pregunta para desplegar la justificación oficial.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-rev-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white">Todas</button>
+            <button type="button" data-rev-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Falladas</button>
+            <button type="button" data-rev-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Acertadas</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-3">
+          <!-- Generado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de confirmación para volver al menú -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-700">
+      <h3 class="text-lg font-bold text-white">¿Volver al menú principal?</h3>
+      <p class="text-sm text-slate-300">Se perderá el progreso de la partida actual.</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancelar</button>
+        <button id="modal-confirm-ok" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Sí, salir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-slate-800/70 py-4 text-center text-xs text-slate-500">
+    Universidad de Panamá · FIEC · Tecnología y Hardware · Material de estudio (200 preguntas)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // METADATOS DE TEMAS Y DIFICULTADES
+    // =========================================================================
+    const TOPICS = {
+      1: "Tema 1: Hardware de computadoras",
+      2: "Tema 2: Tecnologías de redes y conectividad",
+      3: "Tema 3: Tecnologías y hardware en la nube",
+      4: "Tema 4: Fundamentos de seguridad de hardware informático",
+      5: "Tema 5: Comercio electrónico y tecnologías emergentes"
+    };
+
+    const DIFFS = [
+      { label: "Básico", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" },
+      { label: "Intermedio", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+      { label: "Avanzado", cls: "bg-rose-500/15 text-rose-300 border-rose-500/30" }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // =========================================================================
+    // BANCO COMPLETO DE LAS 200 PREGUNTAS EXACTAS DEL PDF
+    // Formato: [id, tema, dificultad(0=Básico,1=Intermedio,2=Avanzado), pregunta, [A,B,C,D], respuesta(0-3), justificación]
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== TEMA 1: HARDWARE DE COMPUTADORAS (1-40) ====================
+      [1,1,0,"¿Cuál es la función principal de la unidad central de procesamiento (CPU)?",["Ejecutar las instrucciones de los programas y coordinar el procesamiento de los datos","Convertir la corriente alterna de la red en voltajes continuos para los componentes","Generar y enviar al monitor las imágenes que se muestran en pantalla","Almacenar de forma permanente los archivos y programas del usuario, incluso con el equipo apagado"],0,"La CPU es el elemento que interpreta y ejecuta instrucciones; el almacenamiento permanente corresponde al disco, la conversión de energía a la fuente de poder y las imágenes a la GPU."],
+      [2,1,1,"¿Qué es la memoria caché (L1, L2, L3) de un procesador moderno?",["Un chip de la placa base que conserva la configuración del BIOS y el reloj sin energía externa gracias a una batería","Una memoria muy rápida integrada en el procesador que guarda datos e instrucciones de uso frecuente","Un módulo de memoria no volátil que almacena el sistema operativo del equipo","Una región del disco que se usa como extensión de la RAM cuando esta se llena"],1,"La caché reduce la latencia de acceso a la RAM al mantener cerca del núcleo la información más usada; la región del disco descrita es la memoria virtual (archivo de paginación)."],
+      [3,1,0,"¿Qué sucede con la información almacenada en la memoria RAM cuando el computador se apaga?",["Se conserva intacta, porque la RAM es una memoria de tipo permanente","Se copia automáticamente a la memoria caché del procesador para el siguiente arranque","Se pierde, porque la RAM es una memoria volátil que requiere alimentación eléctrica","Se traslada al BIOS, que la restituye en el siguiente encendido del equipo"],2,"La RAM (DRAM) necesita refresco y energía constantes; sin ellos sus datos desaparecen, a diferencia del almacenamiento no volátil como SSD o HDD."],
+      [4,1,2,"¿Cuál es el ancho de banda teórico máximo de un módulo de memoria DDR5-6400 con bus de datos de 64 bits?",["102,4 GB/s, porque DDR5 siempre opera en doble canal dentro de un solo módulo","6,4 GB/s porque la cifra 6400 ya expresa directamente los GB por segundo","51,2 GB/s, resultado de 6400 MT/s multiplicado por 8 bytes por transferencia","25,6 GB/s, porque DDR5 transfiere solo 4 bytes por cada ciclo"],2,"El ancho de banda es la tasa de transferencias (6400 MT/s) por el ancho del bus en bytes (64 bits = 8 bytes), es decir, 51,2 GB/s."],
+      [5,1,0,"¿Qué componente integra el chipset y los buses que interconectan el procesador, la memoria y las tarjetas de expansión?",["La placa base (motherboard)","La tarjeta controladora de red","La unidad de estado sólido (SSD)","La fuente de poder (PSU)"],0,"La placa base aloja el socket, las ranuras de memoria y de expansión y el chipset, y proporciona las rutas de comunicación entre ellos."],
+      [6,1,1,"Un computador de escritorio se apaga solo cuando se ejecutan tareas pesadas y el ventilador del procesador gira con normalidad. ¿Qué revisión es la más pertinente?",["Instalar un módulo de RAM adicional para reducir la carga térmica del procesador","Ampliar la capacidad del disco duro para liberar espacio de almacenamiento","Verificar el montaje del disipador y renovar la pasta térmica del procesador","Sustituir la fuente de poder por otra de menor potencia nominal"],2,"Los apagados bajo carga suelen deberse a protección térmica por mala transferencia de calor; pasta seca o disipador mal asentado son las causas habituales."],
+      [7,1,0,"¿Cuál es el papel de la fuente de poder (PSU) en un computador de escritorio?",["Elevar el voltaje de la red para alimentar directamente el procesador","Transformar la corriente alterna de la red en corriente continua de bajo voltaje (3,3, 5 y 12 V)","Almacenar energía en su interior para mantener el equipo encendido durante un corte eléctrico prolongado","Regular la velocidad de los ventiladores según la temperatura del equipo"],1,"La PSU convierte CA en las tensiones continuas que usan los componentes; el respaldo ante cortes es función de un UPS."],
+      [8,1,2,"¿Cuál es, aproximadamente, el ancho de banda teórico máximo de un SSD NVMe conectado por PCIe 4.0 x4?",["Cerca de 15,8 GB/s, valor típico de una interfaz PCIe 5.0 de cuatro líneas (x4)","Cerca de 3,9 GB/s, valor típico de una interfaz PCIe 3.0 de cuatro líneas (x4)","Cerca de 0,6 GB/s, valor típico de una interfaz SATA III de 6 Gbps","Cerca de 7,9 GB/s, con 16 GT/s por línea y codificación 128b/130b"],3,"PCIe 4.0 ofrece unos 1,97 GB/s por línea; con cuatro líneas resultan cerca de 7,9 GB/s. Las demás cifras corresponden a PCIe 3.0, PCIe 5.0 y SATA III."],
+      [9,1,1,"Un técnico intenta instalar un módulo DIMM DDR5 en una placa base con ranuras DDR4. ¿Qué ocurre?",["Encaja, pero opera con la mitad de los canales de memoria hasta que se actualice el BIOS","Funciona a la frecuencia de DDR4 porque el controlador ajusta el voltaje automáticamente","No encaja, pues la muesca está en otra posición y los módulos son eléctricamente incompatibles","Encaja y funciona, aunque con mayores latencias debido al cambio de generación de memoria"],2,"Cada generación de DDR usa una muesca de posición distinta y diferentes voltajes y señales, por lo que no son intercambiables ni mediante el BIOS."],
+      [10,1,1,"¿Qué diferencia a una GPU dedicada de una GPU integrada en el procesador?",["La dedicada cuenta con VRAM propia, mientras que la integrada comparte la RAM del sistema","La integrada requiere un conector de alimentación adicional y la dedicada no","La integrada solo genera gráficos en dos dimensiones y la dedicada únicamente en tres dimensiones","La dedicada comparte la RAM con el procesador y la integrada utiliza una memoria exclusiva"],0,"La GPU dedicada dispone de memoria de video propia y mayor capacidad de cómputo; la integrada reutiliza la RAM principal, lo que limita su rendimiento."],
+      [11,1,0,"¿Cuál de los siguientes dispositivos es un periférico de entrada?",["Altavoz","Impresora","Monitor","Escáner"],3,"El escáner captura imágenes o documentos y los envía al computador; los otros tres reciben información del equipo para presentarla."],
+      [12,1,1,"Frente a un panel TN, ¿qué caracteriza principalmente a un panel IPS?",["Menor brillo y consumo, a cambio de ángulos de visión más estrechos","Una tasa de refresco fija en 60 Hz sin posibilidad de aumentarla","Mejor reproducción del color y ángulos de visión más amplios","Píxeles que emiten luz propia y no requieren retroiluminación"],2,"IPS ofrece colores más fieles y visión consistente desde ángulos amplios; los píxeles autoemisivos son propios de OLED."],
+      [13,1,0,"¿Cómo forma la imagen impresa una impresora láser?",["Calienta un papel termosensible que cambia de color al recibir calor en puntos concretos","Adhiere tóner en polvo a un tambor fotosensible y lo fija al papel con calor","Golpea una cinta entintada con agujas para marcar el papel por impacto","Proyecta gotas microscópicas de tinta líquida sobre el papel mediante cabezales de inyección"],1,"El proceso láser usa tambor, tóner y una unidad de fusión con calor; las gotas de tinta son propias de la inyección y los golpes de la impresión matricial."],
+      [14,1,2,"Un monitor opera a 144 Hz. ¿Cuánto tiempo transcurre aproximadamente entre dos cuadros consecutivos?",["Cerca de 16,7 ms, valor correspondiente a una tasa de 60 Hz","Cerca de 11,1 ms, valor correspondiente a una tasa de 90 Hz","Cerca de 4,2 ms, valor correspondiente a una tasa de 240 Hz","Cerca de 6,9 ms, pues equivale a 1000 ms divididos entre 144"],3,"El intervalo entre cuadros es el inverso de la frecuencia: 1/144 s ≈ 6,94 ms. Las otras cifras corresponden a 60, 240 y 90 Hz."],
+      [15,1,0,"¿Cuál de estos conectores es reversible, es decir, puede insertarse en cualquier orientación?",["RJ-45","VGA","USB Tipo C","USB Tipo A"],2,"El conector USB-C es simétrico; USB Tipo A, VGA y RJ-45 solo entran en una posición."],
+      [16,1,1,"En un ratón óptico, ¿qué indica el valor de DPI?",["La resolución máxima del monitor con el que el ratón es compatible","La cantidad de botones programables que admite el ratón","La frecuencia con la que el ratón envía su posición al equipo cada segundo (polling rate)","La sensibilidad del sensor, medida en puntos por pulgada: a mayor DPI, mayor desplazamiento del cursor por el mismo movimiento de la mano"],3,"A mayor DPI, mayor desplazamiento del cursor para un mismo movimiento; la frecuencia de envío se denomina polling rate."],
+      [17,1,1,"Una impresora de inyección de tinta deja líneas blancas horizontales en las páginas aunque los cartuchos tienen tinta. ¿Qué acción es la más adecuada?",["Reemplazar la unidad de fusión, encargada de fijar la tinta al papel mediante calor","Actualizar el BIOS del computador al que está conectada la impresora","Sustituir el tambor fotoconductor por uno nuevo del mismo modelo","Ejecutar la rutina de limpieza de cabezales desde el software de la impresora"],3,"Las líneas blancas suelen deberse a inyectores obstruidos, que se corrigen con la limpieza de cabezales; fusor y tambor existen solo en impresoras láser."],
+      [18,1,0,"¿Qué resolución corresponde al estándar Full HD en un monitor?",["2560 × 1440 píxeles","1280 × 720 píxeles","3840 × 2160 píxeles","1920 × 1080 píxeles"],3,"Full HD equivale a 1920 × 1080; 1280 × 720 es HD, 2560 × 1440 es QHD y 3840 × 2160 es 4K UHD."],
+      [19,1,2,"¿Por qué un teclado USB estándar funciona al conectarlo sin instalar controladores del fabricante?",["Emplea el protocolo SCSI nativo del sistema de archivos del disco de arranque","Implementa la clase estándar HID, para la que el sistema ya incluye un controlador genérico","El BIOS carga un controlador propietario de cada fabricante durante el POST inicial","Transmite señales analógicas PS/2 que el sistema interpreta sin necesidad de software"],1,"La clase HID (Human Interface Device) define cómo se describen y reportan teclados, ratones y similares, y los sistemas operativos la soportan de forma nativa."],
+      [20,1,1,"¿Qué ancho de banda máximo ofrece un puerto Thunderbolt 4 con conector USB-C?",["80 Gbps","20 Gbps","10 Gbps","40 Gbps"],3,"Thunderbolt 4 garantiza 40 Gbps; 10 y 20 Gbps corresponden a modalidades de USB 3.2 y 80 Gbps a especificaciones posteriores como Thunderbolt 5 o USB4 v2."],
+      [21,1,0,"¿Qué es un servidor en el contexto de las redes de computadoras?",["Un computador personal que debe contar con monitor, teclado y ratón fijos","Un equipo que ofrece recursos o servicios a otros equipos llamados clientes","Un equipo que solo consume servicios y no admite conexiones entrantes","Un dispositivo que únicamente conecta segmentos de red mediante direcciones MAC"],1,"El modelo cliente-servidor define al servidor como el proveedor de servicios (archivos, web, correo, bases de datos); no requiere periféricos locales de forma obligatoria."],
+      [22,1,1,"¿Qué función cumple el controlador BMC con IPMI (como iDRAC o iLO) en un servidor?",["Gestiona la virtualización de memoria y procesadores para las máquinas virtuales","Reparte el tráfico de red entre varios servidores para equilibrar la carga","Es un microcontrolador independiente, alimentado en espera, que permite encender, monitorear y acceder a la consola del servidor de forma remota aunque el sistema operativo no esté activo","Acelera las consultas de bases de datos mediante una caché dedicada de lectura"],2,"El BMC es un microcontrolador independiente alimentado en espera que permite encender, monitorear y acceder a la consola sin depender del sistema operativo."],
+      [23,1,0,"Los servidores en formato rack se instalan en bastidores estándar de qué ancho?",["12 pulgadas","19 pulgadas","30 pulgadas","15 pulgadas"],1,"El estándar EIA-310 define bastidores de 19 pulgadas de ancho útil, y la altura de los equipos se mide en unidades de rack (U)."],
+      [24,1,2,"En un servidor de dos procesadores con arquitectura NUMA, ¿por qué baja el rendimiento cuando un hilo accede a memoria conectada al otro socket?",["Porque la memoria del otro socket es volátil y la local no","Porque el sistema operativo desactiva la caché del procesador al usar memoria remota","Porque el acceso a memoria remota debe atravesar la interconexión entre sockets, lo que añade latencia frente a la memoria local","Porque la memoria del otro socket es físicamente más lenta al pertenecer a otra generación de DDR"],2,"En NUMA cada procesador tiene memoria local de acceso rápido; usar la memoria del otro nodo implica pasar por la interconexión entre sockets y añade latencia."],
+      [25,1,0,"¿Qué ventaja ofrece un servidor con fuentes de poder redundantes?",["Sigue funcionando si una de las fuentes falla, porque la otra asume toda la carga","Reduce a la mitad el consumo eléctrico al repartir la carga entre dos fuentes","Elimina la necesidad de contar con un sistema de alimentación ininterrumpida","Duplica la potencia disponible para los componentes en todo momento"],0,"La redundancia evita un punto único de falla en la alimentación; no sustituye al UPS, que protege ante cortes del suministro externo."],
+      [26,1,1,"Un arreglo RAID 5 se construye con cuatro discos de 2 TB. ¿Cuál es su capacidad útil?",["8 TB, porque RAID 5 suma la capacidad de los cuatro discos sin reservar espacio para paridad","4 TB, porque la mitad de los discos se utiliza como espejo","2 TB, porque los datos se replican íntegramente en todos los discos","6 TB, ya que el equivalente a un disco se destina a la paridad distribuida"],3,"En RAID 5 la capacidad útil es (N - 1) × tamaño del disco, es decir, 3 × 2 TB = 6 TB, y tolera la falla de un disco."],
+      [27,1,1,"¿Qué significa que una unidad de disco de un servidor sea de intercambio en caliente (hot-swap)?",["Puede sustituirse con el servidor encendido y en operación, sin interrumpir el servicio","Puede migrarse a otro servidor mediante una copia de instantánea del sistema","Funciona a menor velocidad para generar menos calor y poder retirarse con el ventilador detenido","Puede actualizar su firmware sin reiniciar el controlador de almacenamiento"],0,"Las bahías hot-swap permiten extraer e insertar discos en caliente, lo que facilita reemplazos y la reconstrucción de arreglos sin tiempo de inactividad."],
+      [28,1,0,"¿Qué tipo de memoria RAM se utiliza habitualmente en servidores para detectar y corregir errores de un bit?",["Memoria caché de nivel 3","Memoria ECC (Error-Correcting Code)","Memoria CMOS de configuración","Memoria virtual paginada"],1,"La memoria ECC añade bits de control que permiten corregir errores de un bit y detectar los de dos bits, algo esencial para la integridad de datos en servidores."],
+      [29,1,1,"¿Cómo se caracteriza un hipervisor de tipo 1?",["Es un programa del firmware que solo admite un único sistema operativo invitado","Comparte el kernel del anfitrión y aísla procesos sin ejecutar sistemas operativos completos","Se ejecuta directamente sobre el hardware, sin sistema operativo anfitrión, y administra las máquinas virtuales","Se instala como una aplicación sobre un sistema operativo anfitrión, como VirtualBox o VMware Workstation"],2,"Los hipervisores tipo 1 o bare metal (ESXi, Hyper-V, KVM) gestionan directamente el hardware; los de tipo 2 corren como aplicación sobre un sistema operativo."],
+      [30,1,2,"Un acuerdo de nivel de servicio exige disponibilidad del 99,99%. ¿Cuál es el tiempo de inactividad máximo anual aproximado?",["Unos 52 minutos","Unas 88 horas","Unos 5 minutos","Unas 8,8 horas"],0,"Con 99,99% la indisponibilidad es 0,01% de 525 600 minutos, es decir, unos 52,6 minutos; 8,8 horas corresponde a 99,9%, 5 minutos a 99,999% y 88 horas a 99%."],
+      [31,1,0,"¿Cuál es la función del firmware BIOS o UEFI al encender un computador?",["Inicializar y comprobar el hardware (POST) y cargar el gestor de arranque del sistema","Compilar los programas del usuario antes de ejecutarlos","Almacenar los documentos del usuario en una memoria de arranque protegida y cifrada","Administrar la memoria virtual y los procesos del sistema operativo ya iniciado"],0,"El BIOS/UEFI realiza el autodiagnóstico inicial, configura el hardware básico y traspasa el control al cargador del sistema operativo."],
+      [32,1,1,"¿Para qué sirve la opción Secure Boot de UEFI?",["Cifrar el contenido completo del disco con una clave elegida por el usuario","Proteger el firmware de la placa contra apagones durante su actualización","Bloquear de forma permanente el arranque desde dispositivos USB externos","Permitir el arranque solo de cargadores y controladores firmados digitalmente con claves de confianza"],3,"Secure Boot verifica firmas en la cadena de arranque para evitar software malicioso preinstalado; el cifrado de disco corresponde a herramientas como BitLocker."],
+      [33,1,0,"¿Qué es un controlador (driver) de dispositivo?",["Programador de tareas, que ejecuta programas en horarios definidos por el administrador","Software que permite al sistema operativo comunicarse y controlar un componente de hardware","Editor del Registro, que modifica claves de configuración y valores almacenados por el sistema","Visor de eventos, que consulta los registros de errores y advertencias del sistema"],1,"El driver traduce las órdenes del sistema operativo al lenguaje específico del dispositivo; es software, no un componente físico."],
+      [34,1,2,"Un disco de 4 TB con sectores lógicos de 512 bytes se inicializa con esquema MBR. ¿Qué capacidad podrá direccionar?",["Cerca de 16 TiB, por la tabla de particiones extendida de MBR","Cerca de 2 TiB, por el uso de direcciones de sector de 32 bits","Cerca de 128 GiB, por el direccionamiento LBA de 28 bits","Los 4 TB completos, pues MBR no limita la capacidad en discos SATA"],1,"MBR usa 32 bits para el sector, de modo que 2^32 × 512 bytes = 2 TiB; para discos mayores se requiere GPT."],
+      [35,1,0,"En Windows, ¿qué herramienta permite ver el hardware instalado y actualizar, deshabilitar o desinstalar sus controladores?",["Administrador de dispositivos","Visor de eventos","Programador de tareas","Editor del Registro"],0,"El Administrador de dispositivos lista los componentes detectados y gestiona sus controladores; las demás herramientas tienen otros propósitos administrativos."],
+      [36,1,1,"Tras instalar un segundo módulo de RAM, el equipo emite pitidos y no muestra video. ¿Cuál es la primera acción recomendable?",["Reasentar los módulos y probarlos por separado para identificar el defectuoso o mal colocado","Reinstalar el sistema operativo desde cero","Reemplazar el disco de arranque para evitar errores de lectura","Cambiar la resolución del monitor desde el panel de control"],0,"Los pitidos del POST con fallo de video suelen indicar un problema de memoria; reasentar y aislar módulos es la prueba más simple y económica."],
+      [37,1,1,"¿Qué función cumple la tecnología S.M.A.R.T. en un disco duro o SSD?",["Distribuir los datos entre varios discos para mejorar la velocidad de lectura","Reducir el consumo del disco al suspenderlo tras un periodo de inactividad","Cifrar de forma automática cada archivo antes de escribirlo en el disco","Supervisar parámetros de salud del disco para anticipar posibles fallas"],3,"S.M.A.R.T. registra atributos como sectores reasignados o temperatura, que permiten prever fallas y respaldar los datos a tiempo."],
+      [38,1,0,"¿Cuál de las siguientes tareas es de mantenimiento preventivo?",["Limpiar periódicamente el polvo de ventiladores y disipadores","Reparar una fuente de poder que no enciende","Sustituir una placa base dañada por una descarga eléctrica","Reemplazar un disco duro que dejó de ser reconocido"],0,"El mantenimiento preventivo busca evitar fallas antes de que ocurran; las otras tareas son correctivas porque responden a un daño existente."],
+      [39,1,2,"¿Qué función cumple el módulo TPM 2.0 en la seguridad del hardware de un equipo?",["Verificar la temperatura del procesador y apagar el equipo ante sobrecalentamiento","Acelerar el cifrado de las comunicaciones de red mediante el procesador gráfico","Generar y custodiar claves criptográficas en un chip dedicado, como las de BitLocker","Ejecutar máquinas virtuales aisladas con su propia memoria física reservada"],2,"El TPM es un criptoprocesador seguro que almacena claves y mediciones de arranque, y permite proteger el cifrado de disco sin exponer las claves."],
+      [40,1,1,"¿Qué precaución es fundamental al actualizar el firmware del BIOS/UEFI de una placa base?",["Desconectar el procesador del socket para evitar errores durante la escritura del firmware","Asegurar alimentación estable, pues una interrupción puede dejar la placa inutilizable","Desactivar el teclado y el ratón para impedir que el usuario interrumpa el proceso","Retirar la memoria RAM para que el firmware se grabe sin conflictos de hardware"],1,"Si se corta la energía durante la escritura del firmware, este queda corrupto y el equipo puede no arrancar; por ello conviene usar un UPS o alimentación segura."],
+
+      // ==================== TEMA 2: TECNOLOGÍAS DE REDES Y CONECTIVIDAD (41-80) ====================
+      [41,2,0,"¿Cuántas capas define el modelo de referencia OSI?",["Cinco","Siete","Cuatro","Seis"],1,"OSI define siete capas: física, enlace de datos, red, transporte, sesión, presentación y aplicación. Cuatro (o cinco) capas corresponde al modelo TCP/IP."],
+      [42,2,1,"Cuando un paquete IP llega a la capa de enlace de datos para salir por una red Ethernet, ¿qué ocurre con él?",["Se encapsula en una trama con encabezado MAC y un campo FCS al final","Se fragmenta en segmentos con números de secuencia y puertos","Se convierte directamente en bits sin añadir ningún encabezado","Se le agregan las direcciones IP de origen y de destino"],0,"La capa 2 encapsula el paquete en una trama que incluye direcciones MAC y una secuencia de verificación (FCS). Las direcciones IP ya se agregaron en la capa de red y los segmentos pertenecen a la capa de transporte."],
+      [43,2,0,"¿En qué capa del modelo OSI operan el direccionamiento lógico (IP) y el enrutamiento entre redes?",["Capa 5 (Sesión)","Capa 3 (Red)","Capa 2 (Enlace de datos)","Capa 4 (Transporte)"],1,"La capa de red proporciona direccionamiento lógico y selección de rutas entre redes distintas. La capa de enlace usa direcciones MAC dentro de un mismo segmento."],
+      [44,2,1,"¿Qué capa del modelo OSI se encarga de la traducción de formatos de datos, como la codificación de caracteres y la compresión?",["Enlace de datos","Sesión","Presentación","Aplicación"],2,"La capa de presentación se ocupa de la sintaxis y el formato de los datos (codificación, compresión, cifrado). La capa de sesión solo gestiona el diálogo entre aplicaciones."],
+      [45,2,2,"Un equipo hace ping con éxito a 8.8.8.8, pero el navegador no abre www.ejemplo.com. Siguiendo un diagnóstico de abajo hacia arriba, ¿dónde se ubica con mayor probabilidad la falla?",["En la capa de enlace, porque la tarjeta de red carece de dirección MAC","En la capa física, porque el cable de red presenta un defecto grave","En la capa de aplicación, por un fallo de resolución de nombres DNS","En la capa de red, porque el equipo no tiene una dirección IP válida"],2,"Que el ping a una IP funcione confirma las capas 1 a 3. Como solo falla el uso de nombres, el problema está en la resolución DNS, un servicio de la capa de aplicación."],
+      [46,2,0,"¿Qué capa del modelo OSI proporciona comunicación extremo a extremo entre procesos mediante números de puerto?",["Enlace de datos","Red","Sesión","Transporte"],3,"La capa de transporte (TCP y UDP) identifica los procesos de origen y destino con puertos. La capa de red solo identifica hosts mediante direcciones IP."],
+      [47,2,1,"El LED de enlace de la tarjeta de red de un PC está apagado y el cable parece desconectado. ¿En qué capa OSI se clasifica el problema?",["Transporte","Enlace de datos","Red","Física"],3,"Los cables, conectores y señales eléctricas u ópticas pertenecen a la capa física. Un enlace sin señal impide cualquier comunicación en las capas superiores."],
+      [48,2,0,"En el modelo TCP/IP de cuatro capas, ¿qué capa agrupa las funciones de las capas de aplicación, presentación y sesión del modelo OSI?",["Transporte","Acceso a la red","Aplicación","Internet"],2,"En TCP/IP la capa de aplicación incluye lo que OSI separa en sus tres capas superiores. Internet equivale a la capa de red y Acceso a la red a las capas física y de enlace."],
+      [49,2,1,"¿Qué capa del modelo OSI establece, gestiona y finaliza el diálogo entre las aplicaciones de dos equipos?",["Aplicación","Sesión","Transporte","Presentación"],1,"La capa de sesión controla el inicio, mantenimiento y cierre del diálogo entre aplicaciones. El transporte se ocupa de la entrega fiable de los segmentos, no del diálogo de la aplicación."],
+      [50,2,2,"Al enviar una página web con HTTP sobre TCP/IP en una red Ethernet, ¿cuál es la secuencia correcta de PDU desde la aplicación hasta el medio físico?",["Datos, segmento, trama, paquete, bits","Datos, segmento, paquete, trama, bits","Datos, datagrama, segmento, trama, bits","Datos, paquete, segmento, trama, bits"],1,"TCP genera segmentos, IP los encapsula en paquetes, Ethernet los encapsula en tramas y la capa física los transmite como bits. El orden de las demás opciones invierte capas."],
+      [51,2,0,"¿Qué componente permite que un equipo se conecte a una red y trae grabada una dirección MAC única?",["Antena omnidireccional","Tarjeta de interfaz de red (NIC)","Repetidor de señal","Panel de parcheo"],1,"La NIC es la interfaz que conecta el equipo al medio y contiene la dirección MAC. Un panel de parcheo solo organiza conexiones de cableado y no tiene dirección MAC."],
+      [52,2,1,"Dos switches antiguos, sin Auto-MDIX, se conectan entre sí mediante puertos Ethernet normales. ¿Qué cable UTP se requiere?",["Cable directo (straight-through)","Cable de consola (rollover)","Cable coaxial RG-6","Cable cruzado (crossover)"],3,"Al unir dispositivos del mismo tipo sin Auto-MDIX, se deben cruzar los pares de transmisión y recepción. El cable directo se usa entre dispositivos de distinto tipo, como PC y switch."],
+      [53,2,0,"¿Qué conector se utiliza normalmente en los cables de par trenzado UTP para redes Ethernet?",["RJ-45 de 8 contactos","RJ-11 de 6 posiciones","LC de fibra óptica","BNC de bayoneta"],0,"El RJ-45 de ocho contactos es el estándar de Ethernet sobre UTP. El RJ-11 se emplea en telefonía, el BNC en coaxial y el LC en fibra óptica."],
+      [54,2,2,"Se desea instalar un enlace 10GBASE-T de 100 metros sobre cableado de cobre. ¿Qué categoría mínima de cable garantiza esa distancia?",["Categoría 6 (250 MHz)","Categoría 5 (100 MHz, 100 Mbps)","Categoría 5e (100 MHz)","Categoría 6a (500 MHz)"],3,"Solo la categoría 6a soporta 10 Gbps hasta 100 m. La categoría 6 llega a 10 Gbps únicamente en tramos cortos, de unos 55 m o menos."],
+      [55,2,1,"Se debe enlazar dos edificios separados por 20 km. ¿Qué medio de transmisión es el más adecuado?",["Fibra óptica multimodo OM3","Fibra óptica monomodo","Cable UTP categoría 6a","Cable coaxial RG-59"],1,"La fibra monomodo alcanza decenas de kilómetros con baja atenuación. La multimodo se limita a cientos de metros y el UTP a 100 m."],
+      [56,2,0,"¿Cuál es la longitud máxima recomendada de un segmento de cable UTP en Ethernet de cobre, por ejemplo 100BASE-TX y 1000BASE-T?",["100 metros","500 metros","185 metros","1000 metros"],0,"El estándar limita los enlaces UTP a 100 m por segmento. Los 185 m y 500 m corresponden a los antiguos coaxiales 10BASE2 y 10BASE5, y los 1000 m solo se alcanzan con fibra óptica."],
+      [57,2,1,"¿Qué estándar IEEE define PoE+, que entrega hasta 30 W por puerto desde el equipo alimentador?",["IEEE 802.3ab (1999)","IEEE 802.3af (2003)","IEEE 802.3at (2009)","IEEE 802.3ad (2000, LACP)"],2,"802.3at (PoE+) ofrece hasta 30 W en el puerto. 802.3af se limita a 15,4 W, 802.3ab define 1000BASE-T y 802.3ad la agregación de enlaces."],
+      [58,2,2,"Un switch de distribución tiene puertos SFP+. ¿Qué velocidad nominal admiten estos puertos?",["100 Gbps","25 Gbps","10 Gbps","1 Gbps"],2,"SFP+ es el transceptor de 10 Gbps. SFP es de 1 Gbps, SFP28 de 25 Gbps y QSFP28 de 100 Gbps."],
+      [59,2,0,"¿Qué ventaja distingue a la fibra óptica frente al cable UTP?",["Es inmune a la interferencia electromagnética y alcanza mayores distancias","Transporta energía eléctrica para alimentar los equipos finales","Se termina con conectores RJ-45 sin necesidad de transceptores","Resulta más económica de instalar en cada puesto de trabajo"],0,"La fibra transmite luz, por lo que no se ve afectada por interferencias eléctricas y presenta menor atenuación. No transporta energía y exige conectores y transceptores ópticos más costosos."],
+      [60,2,1,"¿Qué enmienda IEEE 802.11 corresponde a la certificación comercial Wi-Fi 6?",["802.11n (HT)","802.11ax (HE)","802.11g (ERP)","802.11ac (VHT)"],1,"Wi-Fi 6 corresponde a 802.11ax (alta eficiencia, HE). 802.11ac es Wi-Fi 5, 802.11n es Wi-Fi 4 y 802.11g es una norma anterior de 54 Mbps en 2,4 GHz."],
+      [61,2,0,"¿Qué dispositivo interconecta redes distintas y reenvía paquetes con base en direcciones IP?",["Router","Repetidor","Hub","Switch de capa 2"],0,"El router opera en la capa 3 y decide la ruta de cada paquete según su IP de destino. Hubs, repetidores y switches de capa 2 no enrutan entre redes."],
+      [62,2,1,"Un switch de capa 2 recibe una trama cuya dirección MAC de destino no figura en su tabla de direcciones. ¿Cómo la procesa?",["La descarta y avisa al origen con un mensaje ICMP","La inunda por todos los puertos de su VLAN, menos el de entrada","La envía solo al puerto conectado al router","La retiene hasta recibir una respuesta ARP del destino"],1,"Ante una MAC desconocida el switch hace flooding por todos los puertos de la VLAN excepto por el que llegó la trama. Cuando el destino responde, aprende su puerto."],
+      [63,2,0,"Un switch de capa 2 decide a qué puerto reenviar una trama consultando:",["El número de puerto TCP","El nombre de dominio del destino","La dirección MAC de destino","La dirección IP de destino"],2,"El switch de capa 2 construye una tabla de direcciones MAC por puerto y reenvía según la MAC de destino. Las direcciones IP son competencia del router."],
+      [64,2,2,"En una configuración router-on-a-stick con subinterfaces 802.1Q, ¿cómo debe configurarse el puerto del switch conectado al router?",["Como puerto espejo que replique el tráfico de las VLAN","Como puerto de acceso asignado a la VLAN 1","Como puerto de acceso con una VLAN por subinterfaz","Como troncal que transporta las VLAN etiquetadas"],3,"El enlace único entre router y switch debe ser troncal para llevar varias VLAN etiquetadas, y cada subinterfaz atiende una VLAN. Un puerto de acceso solo transporta una VLAN sin etiquetar."],
+      [65,2,1,"¿Qué estándar IEEE define el etiquetado de tramas con identificador de VLAN en enlaces troncales?",["IEEE 802.3af","IEEE 802.1X","IEEE 802.1Q","IEEE 802.1D"],2,"802.1Q añade a la trama Ethernet una etiqueta de 4 bytes con el VLAN ID. 802.1X controla el acceso por puerto, 802.1D define STP y 802.3af es PoE."],
+      [66,2,0,"¿Qué permite lograr una VLAN en un switch administrable?",["Separar la red en dominios de broadcast lógicos independientes","Aumentar la velocidad física de cada puerto del switch","Reducir el tamaño de la tabla de direcciones MAC","Traducir direcciones privadas a direcciones públicas"],0,"Una VLAN crea segmentos lógicos con su propio dominio de broadcast, sin importar la ubicación física de los equipos. No altera la velocidad de los puertos ni realiza NAT."],
+      [67,2,1,"¿Qué problema de capa 2 previene principalmente el protocolo Spanning Tree (STP)?",["La saturación de la tabla de enrutamiento","La expiración del TTL en los paquetes IP","La suplantación de direcciones en las tablas ARP","Los bucles de conmutación y las tormentas de broadcast"],3,"STP bloquea enlaces redundantes para dejar una topología sin bucles, evitando tormentas de broadcast. El TTL protege contra bucles en capa 3, no en capa 2."],
+      [68,2,2,"Un router tiene rutas a 10.0.0.0/8, 10.1.0.0/16, 10.1.1.0/24 y 0.0.0.0/0, cada una por una interfaz distinta. ¿Qué ruta usa para un paquete destinado a 10.1.1.50?",["La ruta 10.1.1.0/24","La ruta predeterminada 0.0.0.0/0","La ruta 10.1.0.0/16","La ruta 10.0.0.0/8"],0,"El router elige la coincidencia con el prefijo más largo, y 10.1.1.50 pertenece a 10.1.1.0/24 (24 bits). Las otras rutas también coinciden, pero son menos específicas."],
+      [69,2,0,"¿Para qué se configura la puerta de enlace predeterminada en un host?",["Para enviar al router el tráfico destinado a otras redes","Para obtener automáticamente una dirección IP","Para traducir direcciones MAC en direcciones IP","Para resolver nombres de dominio en direcciones IP"],0,"El gateway es la dirección IP del router local al que el host entrega los paquetes cuyo destino está fuera de su subred. Asignar IP y resolver nombres corresponde a DHCP y DNS."],
+      [70,2,1,"Un router Cisco aprende el mismo prefijo mediante ruta estática (AD 1), EIGRP interno (AD 90), OSPF (AD 110) y RIP (AD 120). ¿Cuál instala en la tabla de enrutamiento?",["La ruta RIP","La ruta OSPF","La ruta estática","La ruta EIGRP"],2,"Cuando varias fuentes ofrecen el mismo prefijo, el router elige la de menor distancia administrativa, que es la más confiable. La ruta estática con AD 1 gana sobre las demás."],
+      [71,2,0,"¿Qué puerto TCP utiliza por defecto el protocolo HTTPS?",["80","8080","443","993"],2,"HTTPS usa el puerto TCP 443. El 80 corresponde a HTTP, el 8080 es un puerto alterno habitual de HTTP y el 993 es IMAP sobre TLS."],
+      [72,2,1,"¿Cuál es el orden correcto del intercambio de mensajes DHCP para que un cliente obtenga una dirección IP?",["Discover, Request, Offer, Acknowledge","Request, Discover, Offer, Acknowledge, Release","Offer, Discover, Acknowledge, Request","Discover, Offer, Request, Acknowledge"],3,"El cliente envía Discover, el servidor responde con Offer, el cliente pide la oferta con Request y el servidor confirma con Acknowledge (proceso DORA)."],
+      [73,2,0,"¿Cuál es la función principal del sistema DNS?",["Traducir nombres de dominio a direcciones IP","Cifrar el tráfico entre el navegador y el servidor web","Convertir direcciones IP privadas en públicas","Asignar direcciones IP dinámicas a los clientes"],0,"DNS resuelve nombres legibles, como www.ejemplo.com, en direcciones IP. La asignación dinámica corresponde a DHCP y la conversión de direcciones a NAT."],
+      [74,2,2,"En una red, 50 equipos salen a Internet con una única IP pública mediante NAT con sobrecarga (PAT). ¿Cómo distingue el router las sesiones de retorno?",["Mediante una IP pública diferente tomada de un pool para cada host","Mediante el valor TTL que el router asigna a cada paquete saliente","Mediante la dirección MAC de cada host, que viaja hacia Internet intacta","Mediante puertos de origen únicos asociados a cada sesión en su tabla de traducción"],3,"PAT traduce tanto la IP como el puerto de origen y registra cada par en su tabla para devolver las respuestas al host correcto. Las direcciones MAC no atraviesan el router."],
+      [75,2,1,"Un usuario quiere leer su correo desde el celular y desde la laptop viendo siempre los mismos mensajes y carpetas. ¿Qué protocolo de recepción conviene?",["SNMP (puerto 161)","IMAP (puerto 143)","POP3 (puerto 110)","SMTP (puertos 25 y 587)"],1,"IMAP mantiene los mensajes en el servidor y sincroniza el estado entre dispositivos. POP3 suele descargarlos y eliminarlos del servidor, y SMTP solo sirve para enviar correo."],
+      [76,2,0,"¿Qué protocolo permite administrar un equipo remoto por línea de comandos de forma cifrada y usa por defecto el puerto TCP 22?",["Telnet (Teletype Network)","FTP (File Transfer Protocol)","SMTP (Simple Mail Transfer Protocol)","SSH (Secure Shell Protocol)"],3,"SSH ofrece acceso remoto cifrado en el puerto 22. Telnet usa el puerto 23 y transmite todo en texto claro."],
+      [77,2,1,"¿A qué red pertenece el host 192.168.10.130 con máscara /25?",["192.168.10.130/25 (la del propio host)","192.168.10.64/26","192.168.10.0/24","192.168.10.128/25"],3,"Una máscara /25 (255.255.255.128) crea subredes de 128 direcciones: 0 a 127 y 128 a 255. El host .130 pertenece a la subred que empieza en 128; el .130 es la dirección del host, no la de la red."],
+      [78,2,2,"Un servidor DNS secundario solicita una transferencia de zona completa (AXFR) al servidor primario. ¿Qué protocolo de transporte y puerto emplea?",["UDP 53","UDP 5353","TCP 53","TCP 853"],2,"Las transferencias de zona usan TCP en el puerto 53 porque requieren entrega fiable de grandes volúmenes de datos. UDP 53 sirve para consultas normales, 853 es DNS sobre TLS y 5353 es mDNS."],
+      [79,2,0,"¿Qué protocolo de transporte, sin conexión y sin retransmisiones, se prefiere en la voz sobre IP y el streaming en vivo?",["UDP","ICMP","TCP","SCTP"],0,"UDP evita el establecimiento de conexión y las retransmisiones, lo que reduce la latencia en tráfico sensible al tiempo. TCP agrega confiabilidad, pero con mayor retraso."],
+      [80,2,1,"Un usuario obtiene el código HTTP 403 al abrir una URL. ¿Qué significa?",["El servidor falló por un error interno inesperado","El servidor entiende la solicitud, pero prohíbe el acceso al recurso","El recurso se movió de forma permanente a otra URL","El recurso solicitado no existe en el servidor"],1,"403 Forbidden indica que el servidor comprendió la petición pero se niega a autorizarla. La ausencia del recurso es 404, el traslado permanente 301 y el error interno 500."],
+
+      // ==================== TEMA 3: TECNOLOGÍAS Y HARDWARE EN LA NUBE (81-120) ====================
+      [81,3,0,"Según la definición del NIST, ¿qué es la computación en la nube?",["Un conjunto de protocolos que interconecta centros de datos de distintas sedes mediante enlaces privados de alta velocidad entre ellos","Un modelo en que cada organización adquiere e instala servidores dedicados en sus propias instalaciones con capacidad fija desde la compra","Una tecnología que consiste únicamente en guardar archivos en servidores remotos accesibles desde un navegador web mediante internet","Un modelo de acceso por red, bajo demanda, a un conjunto compartido de recursos configurables que se aprovisionan con mínimo esfuerzo de gestión"],3,"El NIST (SP 800-145) define la nube como un modelo de acceso ubicuo, conveniente y bajo demanda a un conjunto compartido de recursos configurables, que se aprovisionan y liberan con mínimo esfuerzo de gestión. No se limita al almacenamiento ni a la conectividad entre sedes."],
+      [82,3,1,"¿Cuál es la diferencia principal entre elasticidad y escalabilidad en la nube?",["La elasticidad solo permite añadir recursos de forma permanente, mientras que la escalabilidad también permite liberar capacidad sobrante","La elasticidad ajusta los recursos de forma automática y rápida según la demanda, tanto para aumentarlos como para reducirlos","La escalabilidad exige comprar hardware adicional en el sitio del cliente, mientras que la elasticidad solo aplica a redes de entrega de contenido","Ambos términos son sinónimos exactos y se refieren siempre a aumentar el tamaño de un único servidor físico existente"],1,"La escalabilidad es la capacidad de crecer para atender más carga; la elasticidad añade que el ajuste es rápido, automático y bidireccional (también se reduce cuando baja la demanda), de modo que se paga solo por lo necesario."],
+      [83,3,0,"¿Qué significa la característica esencial NIST de 'autoservicio bajo demanda'?",["Los recursos solo se encuentran disponibles durante el horario laboral en que el soporte del proveedor atiende solicitudes","El cliente debe poseer el hardware físico para poder asignar recursos de cómputo a sus propios usuarios internos","El proveedor instala y configura manualmente cada recurso solicitado tras recibir una petición formal por escrito del cliente","El usuario puede aprovisionar capacidad de cómputo o almacenamiento por sí mismo, sin interacción humana con el proveedor"],3,"El autoservicio bajo demanda permite al consumidor aprovisionar recursos unilateralmente, normalmente desde una consola o API, sin necesidad de intervención humana del proveedor."],
+      [84,3,1,"¿Qué implica la característica esencial 'servicio medido' (measured service)?",["Las aplicaciones se miden únicamente por el número de usuarios registrados, sin importar los recursos que consumen","El proveedor limita a cada cliente a una cantidad fija de recursos físicos asignados de forma permanente en el contrato","El uso de recursos se monitorea, controla y reporta de forma transparente, lo que permite facturar según el consumo real","El cliente mide por su cuenta el consumo eléctrico de los servidores físicos que alojan sus máquinas virtuales en el centro de datos"],2,"Los sistemas en la nube optimizan y controlan automáticamente el uso de recursos mediante métricas, lo que da transparencia y permite cobrar por consumo real (pay-per-use), no por capacidad fija."],
+      [85,3,0,"¿Cómo se caracteriza el modelo de despliegue de nube pública según el NIST?",["La infraestructura combina dos o más nubes distintas unidas por tecnología estandarizada que permite portar datos y aplicaciones","La infraestructura se comparte solo entre organizaciones con intereses comunes, como requisitos regulatorios muy similares entre sí","La infraestructura pertenece a un proveedor, está abierta al uso del público general y se aloja en sus propias instalaciones","La infraestructura es de uso exclusivo de una sola organización y se aloja siempre dentro de su propio centro de datos"],2,"En la nube pública la infraestructura existe en las instalaciones del proveedor y se ofrece para uso abierto del público. Las otras opciones describen la nube privada, la comunitaria y la híbrida."],
+      [86,3,2,"En una nube híbrida, ¿qué estrategia usa recursos de la nube pública cuando la capacidad local se agota por picos de demanda?",["Cloud bursting: desbordar la carga excedente hacia la nube pública durante los picos","Resource pooling: agrupar los recursos del proveedor para atender a varios clientes de forma simultánea","Lift-and-shift: migrar una aplicación completa a la nube sin modificar en absoluto su arquitectura original","Failover pasivo: activar un sitio de respaldo únicamente cuando falla por completo el sitio principal"],0,"El cloud bursting es un patrón de nube híbrida en el que la infraestructura local mantiene la carga normal y se desborda temporalmente a la nube pública en picos. El failover responde a fallos, no a picos de carga."],
+      [87,3,1,"¿Qué describe mejor una nube comunitaria?",["Infraestructura de una sola organización cuyos recursos se reparten entre sus distintas unidades de negocio internas y filiales","Infraestructura abierta al público general y operada por un proveedor comercial que ofrece sus servicios a cualquier cliente interesado","Infraestructura que combina recursos locales y de un proveedor público mediante tecnología estandarizada de portabilidad entre ambos","Infraestructura compartida por organizaciones con intereses comunes, como requisitos de seguridad o normativos, gestionada por ellas o por un tercero"],3,"El NIST define la nube comunitaria como la provisionada para uso exclusivo de una comunidad de consumidores con preocupaciones compartidas (misión, seguridad, cumplimiento), propiedad de una o varias de ellas o de un tercero."],
+      [88,3,0,"¿Qué cambio financiero típico trae la adopción de la nube pública frente a mantener un centro de datos propio?",["Se elimina cualquier gasto operativo porque el proveedor cubre todos los costos sin importar el nivel de consumo del cliente","Se incrementa la inversión inicial en hardware porque el cliente debe comprar servidores compatibles con el proveedor elegido","Se fija un costo anual constante, independiente del consumo, equivalente al de comprar servidores propios para el cliente","Se reduce la inversión inicial en hardware (CapEx) y los costos pasan a ser gastos operativos que varían según el uso (OpEx)"],3,"La nube convierte gastos de capital en gastos operativos variables: se evita comprar infraestructura por adelantado y se paga por lo consumido. Eso no significa que el costo desaparezca."],
+      [89,3,1,"¿Qué significa la agrupación de recursos (resource pooling) con un modelo multiinquilino?",["Cada cliente recibe servidores físicos exclusivos que nunca se reasignan, aunque permanezcan inactivos durante largos periodos de tiempo","Los recursos del proveedor se comparten entre varios clientes, con aislamiento lógico, y se asignan dinámicamente según la demanda","Los recursos de distintos proveedores se fusionan en una sola cuenta para que el cliente administre todo desde una única consola","Los datos de todos los clientes se almacenan en una misma base común sin ningún mecanismo de aislamiento lógico entre ellos"],1,"En el multiinquilino (multitenancy) los recursos físicos y virtuales se agrupan y se asignan y reasignan dinámicamente a distintos consumidores, manteniendo el aislamiento lógico entre ellos."],
+      [90,3,2,"Una aplicación crítica debe seguir disponible aunque falle un centro de datos completo dentro de una región. ¿Qué diseño es el más adecuado?",["Replicar la aplicación en varias máquinas virtuales ubicadas en el mismo rack, dentro de la misma zona de disponibilidad","Desplegar todas las instancias en una única zona de disponibilidad con discos rápidos y copias frecuentes","Aumentar el tamaño de las máquinas virtuales de la zona actual para que soporten fallos de hardware del centro de datos","Distribuir los recursos entre varias zonas de disponibilidad de una misma región, con balanceo de carga entre ellas"],3,"Las zonas de disponibilidad son ubicaciones aisladas con energía, red y refrigeración independientes; repartir la carga entre ellas tolera la caída de una zona completa. Replicar dentro de la misma zona no protege contra fallos que la afecten por entero."],
+      [91,3,0,"¿Cuál es un ejemplo típico de SaaS?",["Un servicio de máquinas virtuales en el que el cliente instala y administra su propio sistema operativo","Un entorno administrado donde los desarrolladores despliegan su código sin gestionar servidores ni sistema operativo","Un servicio que ejecuta funciones individuales como respuesta a eventos y cobra por cada ejecución realizada","Una suite de correo y ofimática, como Microsoft 365 o Google Workspace, utilizada desde el navegador web"],3,"En SaaS el usuario consume una aplicación completa administrada por el proveedor, sin gestionar infraestructura. Las otras opciones describen IaaS, PaaS y FaaS."],
+      [92,3,1,"Según el modelo de responsabilidad compartida en un servicio IaaS, ¿cuál de estas tareas corresponde al cliente?",["Aplicar parches de seguridad y actualizaciones al sistema operativo invitado de sus máquinas virtuales","Reemplazar los discos y servidores físicos averiados que alojan las máquinas virtuales de los clientes","Mantener el hipervisor y la capa de virtualización que ejecuta las máquinas virtuales de todos los clientes","Mantener la seguridad física y el control de acceso de los centros de datos del proveedor"],0,"En IaaS el proveedor protege la infraestructura física y la virtualización, pero el cliente administra el sistema operativo invitado, sus parches, el middleware y las aplicaciones."],
+      [93,3,0,"¿Qué entrega al cliente un servicio IaaS?",["Un entorno de desarrollo con runtime y herramientas, donde el proveedor administra el sistema operativo y el middleware","Un catálogo de funciones preconfiguradas que el cliente invoca mediante eventos sin conocer la infraestructura subyacente","Infraestructura virtualizada de cómputo, almacenamiento y red sobre la que el cliente instala su propio sistema operativo y software","Aplicaciones completas listas para usar, cuyo código y servidores son administrados totalmente por el proveedor"],2,"IaaS proporciona los bloques básicos (cómputo, almacenamiento y red) como recursos virtualizados; el cliente conserva el control del sistema operativo y de lo que se ejecuta sobre él."],
+      [94,3,2,"En computación sin servidor (FaaS), ¿qué es el 'arranque en frío' (cold start)?",["La restricción que impide invocar una función hasta que el administrador aprueba manualmente su primera ejecución","El tiempo que tarda el proveedor en enfriar físicamente los servidores cuando aumenta la carga total de trabajo","La latencia adicional al invocar una función que no tiene un entorno de ejecución activo y debe inicializarse primero","La pérdida de datos que ocurre cuando una función se apaga y su almacenamiento temporal es eliminado por el proveedor"],2,"Cuando no hay un entorno caliente disponible, la plataforma debe crear el contenedor y cargar el runtime y el código antes de ejecutar la función, lo que añade latencia a esa invocación."],
+      [95,3,0,"¿Cuál de los siguientes servicios es un ejemplo de FaaS?",["AWS Lambda, Azure Functions o Google Cloud Functions","Salesforce, Microsoft 365 o Google Workspace, consumidos como aplicaciones completas a través del navegador","Amazon RDS, Azure SQL Database o Google Cloud SQL, utilizados para bases de datos relacionales administradas","Amazon EC2, Azure Virtual Machines o Google Compute Engine, usados para crear servidores virtuales"],0,"Lambda, Azure Functions y Cloud Functions ejecutan código bajo demanda como funciones. Las otras opciones corresponden a IaaS, a bases de datos administradas y a SaaS."],
+      [96,3,1,"¿Qué característica distingue a FaaS de una máquina virtual tradicional?",["El cliente controla el kernel del sistema operativo y puede instalar controladores personalizados directamente en el host","El código se ejecuta bajo demanda ante eventos, escala automáticamente y se factura por ejecución, sin que el cliente administre servidores","Las funciones se ejecutan únicamente en el centro de datos del cliente, evitando usar infraestructura del proveedor","El cliente reserva una máquina permanente que se mantiene encendida y se factura por hora aunque no reciba solicitudes"],1,"FaaS es un modelo orientado a eventos: el proveedor gestiona la infraestructura y escala las funciones automáticamente, y el cobro depende del número y la duración de ejecuciones, no de tener un servidor encendido."],
+      [97,3,0,"En un modelo PaaS, ¿qué gestiona principalmente el cliente?",["Su código de aplicación y sus datos, mientras el proveedor administra el sistema operativo, el runtime y la infraestructura","Los servidores físicos y la red del centro de datos, ya que el proveedor solo ofrece las herramientas de desarrollo","Únicamente la configuración de usuarios, porque el proveedor administra también la aplicación y todas sus actualizaciones","El sistema operativo, el runtime y el middleware, mientras el proveedor solo administra los centros de datos físicos"],0,"PaaS abstrae la infraestructura y la plataforma de ejecución para que el equipo se concentre en desarrollar y desplegar su aplicación y administrar sus datos."],
+      [98,3,1,"¿Cómo se ordenan los modelos de servicio de menor a mayor nivel de abstracción (mayor gestión delegada al proveedor)?",["PaaS, IaaS y SaaS","IaaS, SaaS y PaaS","SaaS, PaaS e IaaS","IaaS, PaaS y SaaS"],3,"IaaS delega solo la infraestructura, PaaS añade la plataforma de ejecución y SaaS delega también la aplicación, por lo que el cliente administra cada vez menos."],
+      [99,3,1,"Una empresa contrata una base de datos relacional administrada, donde el proveedor se encarga de respaldos y parches del motor. ¿Con qué modelo se alinea mejor?",["SaaS, porque el cliente solo consume una aplicación final sin gestionar datos ni esquemas propios de ninguna clase","FaaS, porque cada consulta SQL se ejecuta como una función independiente que se factura por invocación realizada","PaaS, porque el proveedor administra la plataforma de base de datos y el cliente gestiona sus datos y esquemas","IaaS, porque el cliente instala el motor de base de datos y administra el sistema operativo por su cuenta"],2,"Un servicio de base de datos administrado ofrece la plataforma (motor, parches, respaldos) y deja al cliente el diseño y el contenido de sus datos, característica típica de PaaS."],
+      [100,3,2,"Sin importar si se usa IaaS, PaaS o SaaS, ¿qué responsabilidad conserva siempre el cliente?",["La seguridad física de los centros de datos donde se aloja toda la plataforma que ha contratado","La protección de sus datos y la gestión de identidades y permisos de acceso de sus usuarios autorizados","La actualización del código y de las bibliotecas de la aplicación que recibe como servicio finalizado","El mantenimiento del sistema operativo y del hipervisor sobre los que se ejecutan sus servicios contratados"],1,"En el modelo de responsabilidad compartida, el proveedor es responsable de la seguridad 'de' la nube, pero el cliente siempre responde de sus datos, cuentas, identidades y accesos, incluso en SaaS."],
+      [101,3,0,"¿Cuál es el servicio de máquinas virtuales equivalente a Amazon EC2 en Microsoft Azure y en Google Cloud?",["Azure Virtual Machines y Compute Engine","Azure Functions y Cloud Functions, para ejecutar código por eventos","Azure App Service y App Engine, para desplegar aplicaciones web","Azure Blob Storage y Cloud Storage, para guardar objetos de datos"],0,"EC2, Azure Virtual Machines y Compute Engine son los servicios IaaS de máquinas virtuales de cada proveedor. Los demás son PaaS, FaaS y almacenamiento de objetos."],
+      [102,3,1,"¿Qué servicios ofrecen Kubernetes administrado en AWS, Azure y Google Cloud, respectivamente?",["Amazon EKS, Azure Kubernetes Service y Google Kubernetes Engine","AWS Fargate, Azure Service Fabric y App Engine, orientados a ejecutar aplicaciones sin servidor","Amazon Lightsail, Azure Batch y Compute Engine, destinados a servidores virtuales y cómputo por lotes","Amazon ECS, Azure Container Instances y Cloud Run, que ejecutan contenedores sin ser Kubernetes"],0,"EKS, AKS y GKE son los servicios de Kubernetes administrado de cada proveedor, donde este gestiona el plano de control. ECS, ACI y Cloud Run ejecutan contenedores pero no son Kubernetes."],
+      [103,3,0,"¿Qué servicio es el equivalente de Amazon S3 para almacenamiento de objetos en Azure y Google Cloud?",["Azure Blob Storage y Cloud Storage","Azure SQL Database y Cloud SQL, que ofrecen bases de datos relacionales administradas","Azure Disk Storage y Persistent Disk, que ofrecen volúmenes de bloques para máquinas virtuales","Azure Files y Filestore, que ofrecen sistemas de archivos compartidos accesibles por red"],0,"S3, Blob Storage y Cloud Storage almacenan objetos (archivos con metadatos) accesibles por API. Los discos, las bases de datos y los sistemas de archivos son otros tipos de servicio."],
+      [104,3,2,"Una entidad debe cumplir requisitos de residencia de datos y reducir la latencia de sus usuarios. ¿Qué criterio es clave al elegir la región?",["Elegir siempre la región con mayor número de servicios disponibles, sin considerar dónde se almacenan los datos","Elegir una región cuya ubicación geográfica cumpla la normativa aplicable y esté próxima a los usuarios","Elegir la región de menor costo, porque la ubicación no influye en la latencia ni en la normativa","Usar la región predeterminada de la consola, ya que los datos se replican automáticamente a todas las regiones"],1,"Los datos residen en la región elegida y no se replican automáticamente a todas las regiones, por lo que la ubicación determina el cumplimiento normativo y la latencia (la replicación geográfica, cuando existe, es una opción configurable)."],
+      [105,3,0,"¿Qué es una zona de disponibilidad en AWS, Azure y Google Cloud?",["Una ubicación aislada dentro de una región, con infraestructura independiente de energía, red y refrigeración","Un perfil de acceso que limita qué usuarios pueden crear recursos dentro de una cuenta de la organización","Un área geográfica completa que agrupa varias regiones y comparte una única red troncal global de datos","Un punto de presencia de la red de distribución de contenido que guarda copias en caché cerca de los usuarios"],0,"Cada región contiene varias zonas de disponibilidad aisladas entre sí, lo que permite diseñar aplicaciones tolerantes a la falla de un centro de datos."],
+      [106,3,1,"¿Qué significa el riesgo de 'vendor lock-in' al elegir un proveedor de nube?",["La imposibilidad de usar contenedores en la nube porque el proveedor prohíbe ejecutarlos dentro de su plataforma","La pérdida de conectividad cuando una región queda aislada de internet debido a un corte de red del proveedor","La dependencia de servicios y APIs propietarios del proveedor, que dificulta y encarece migrar a otro proveedor","El bloqueo de la cuenta por parte del proveedor cuando el cliente excede el límite de usuarios permitido en su plan"],2,"El lock-in surge al apoyarse en APIs y servicios propietarios cuya migración exige rediseñar aplicaciones; usar estándares abiertos y contenedores ayuda a reducirlo."],
+      [107,3,0,"Además de la consola web, ¿cómo pueden los administradores crear y gestionar recursos de forma programática en los tres grandes proveedores?",["Solo mediante tickets de soporte enviados al proveedor, quien crea los recursos manualmente a petición del cliente","Mediante APIs, SDK y herramientas de línea de comandos (AWS CLI, Azure CLI, gcloud) que permiten automatizar tareas","Solo instalando un hipervisor propio en el equipo local del administrador para emular los servicios de la nube","Únicamente conectándose por escritorio remoto a los servidores físicos del centro de datos del proveedor correspondiente"],1,"Todos los proveedores exponen APIs y herramientas como AWS CLI, Azure CLI y gcloud, lo que permite automatizar el aprovisionamiento, incluso con infraestructura como código."],
+      [108,3,2,"¿Qué servicio de AWS extiende su infraestructura y servicios al centro de datos propio del cliente?",["AWS Direct Connect, un enlace de red dedicado entre el centro de datos del cliente y AWS","AWS Organizations, un servicio para gestionar de forma centralizada múltiples cuentas de AWS","AWS Outposts","Amazon CloudFront, una red de distribución de contenido con puntos de presencia globales"],2,"Outposts instala infraestructura de AWS en las instalaciones del cliente para ejecutar servicios de AWS localmente (híbrido). Direct Connect solo aporta conectividad dedicada, no cómputo local."],
+      [109,3,1,"¿Qué servicio de AWS administra identidades, usuarios y permisos de acceso a los recursos de la cuenta?",["Amazon CloudWatch, que recopila métricas y registros para monitorear los recursos desplegados","AWS Identity and Access Management (IAM)","AWS CloudTrail, que registra la actividad y las llamadas a la API realizadas en la cuenta","AWS Key Management Service, que crea y administra las claves de cifrado de los datos"],1,"IAM controla quién puede acceder a qué recursos mediante usuarios, roles y políticas; su equivalente en Azure es Microsoft Entra ID junto con el control de acceso basado en roles."],
+      [110,3,1,"¿Qué tipo de almacenamiento ofrece Amazon EBS y cuál es su equivalente en Azure y Google Cloud?",["Base de datos relacional administrada, equivalente a Azure SQL Database y Cloud SQL","Almacenamiento en bloques, equivalente a Azure Managed Disks y Persistent Disk","Almacenamiento de objetos, equivalente a Azure Blob Storage y Cloud Storage de Google","Sistema de archivos compartido, equivalente a Azure Files y Filestore de Google Cloud"],1,"EBS proporciona volúmenes de bloques que se montan como discos en las instancias de EC2, igual que Azure Managed Disks y Persistent Disk en sus respectivas plataformas."],
+      [111,3,0,"¿Cuál es el principal beneficio de virtualizar los servidores físicos de un centro de datos?",["Consolidar varias cargas de trabajo aisladas en un mismo servidor físico y aprovechar mejor su hardware","Aumentar la capacidad física de la CPU del servidor por encima de lo que permite su hardware","Evitar por completo el costo de licencias de sistemas operativos en cada máquina virtual creada","Eliminar la necesidad de contar con servidores físicos en cualquier centro de datos del proveedor"],0,"La virtualización permite ejecutar varias máquinas virtuales aisladas sobre un mismo host, mejorando la utilización de CPU, memoria y almacenamiento. Aun así sigue siendo necesario el hardware físico."],
+      [112,3,1,"¿Qué función cumple Kubernetes en un entorno de contenedores?",["Orquesta contenedores en un clúster: automatiza despliegue, escalado, balanceo y recuperación ante fallos","Construye imágenes de contenedor a partir de un Dockerfile y las almacena en un registro de imágenes","Virtualiza el hardware del servidor para crear máquinas virtuales, cada una con su propio kernel","Proporciona escritorios virtuales remotos a los usuarios desde un servidor central del centro de datos"],0,"Kubernetes es un orquestador que gestiona el ciclo de vida de aplicaciones en contenedores a escala sobre un clúster de nodos. La construcción de imágenes la realizan herramientas como Docker."],
+      [113,3,0,"¿Cuál de los siguientes es un hipervisor tipo 1 (bare metal)?",["VMware Workstation","Parallels Desktop","VMware ESXi","Oracle VirtualBox"],2,"Un hipervisor tipo 1 se ejecuta directamente sobre el hardware, como ESXi. VirtualBox, Workstation y Parallels son tipo 2: corren como aplicación sobre un sistema operativo anfitrión."],
+      [114,3,2,"¿Qué mecanismos del kernel de Linux permiten aislar procesos y limitar recursos en los contenedores?",["Snapshots y migración en vivo, que copian el estado completo del contenedor entre distintos hosts físicos","Namespaces para aislar la vista del sistema y cgroups para limitar y medir recursos como CPU y memoria","Registros de imágenes y Dockerfiles, que definen el aislamiento y los límites de cada contenedor","Controladores paravirtualizados y planificador de E/S, que emulan hardware dedicado para cada contenedor"],1,"Los contenedores no emulan hardware: usan namespaces (procesos, red, sistema de archivos, etc.) para aislar y cgroups para controlar el consumo de recursos, compartiendo el kernel del host."],
+      [115,3,0,"¿Cuál es la diferencia fundamental entre una máquina virtual y un contenedor?",["Los contenedores requieren hardware dedicado por cada instancia y las máquinas virtuales comparten la CPU","La máquina virtual incluye su propio sistema operativo completo, mientras los contenedores comparten el kernel del anfitrión","Las máquinas virtuales solo se ejecutan en la nube y los contenedores únicamente en servidores locales","Los contenedores incluyen su propio hipervisor, mientras que las máquinas virtuales usan el kernel del host"],1,"Una VM virtualiza el hardware y ejecuta un sistema operativo invitado completo; un contenedor virtualiza a nivel de sistema operativo, por lo que es más ligero y arranca más rápido, aunque con menor aislamiento."],
+      [116,3,1,"En Docker, ¿qué relación existe entre una imagen y un contenedor?",["Una imagen es un archivo de máquina virtual completo y el contenedor es simplemente su copia de seguridad","El contenedor es la plantilla inmutable y la imagen es el proceso en ejecución que se crea a partir de ella","La imagen se ejecuta sobre el hipervisor y el contenedor sobre el anfitrión, sin relación entre ambos","La imagen es una plantilla de solo lectura y el contenedor es una instancia en ejecución creada a partir de ella"],3,"Varios contenedores pueden crearse desde la misma imagen, que contiene el sistema de archivos base, las dependencias y la aplicación; el contenedor añade una capa de escritura y un proceso en ejecución."],
+      [117,3,0,"¿Qué es Docker?",["Un servicio de nube pública que ofrece máquinas virtuales administradas directamente por el proveedor","Un hipervisor tipo 1 que reemplaza al sistema operativo del servidor para ejecutar máquinas virtuales completas","Una plataforma para empaquetar, distribuir y ejecutar aplicaciones con sus dependencias en contenedores","Un orquestador de clústeres cuya función es programar Pods en distintos nodos y exponerlos mediante Services, sin construir imágenes"],2,"Docker permite crear imágenes y ejecutar contenedores de forma portable. No es un hipervisor; la orquestación a gran escala en clústeres suele delegarse en Kubernetes."],
+      [118,3,1,"¿En qué consiste la infraestructura de escritorios virtuales (VDI)?",["Un hipervisor instalado en cada PC de usuario para ejecutar varios sistemas operativos de manera local","Un servicio de almacenamiento que sincroniza los archivos de cada usuario entre varios dispositivos personales","Contenedores que empaquetan aplicaciones de escritorio para ejecutarlas localmente sin necesidad de acceso a la red","Escritorios de usuario ejecutados como máquinas virtuales en servidores centrales y accedidos de forma remota"],3,"En VDI el sistema operativo y las aplicaciones del usuario se ejecutan en el centro de datos o en la nube, y el usuario los usa mediante un protocolo remoto desde cualquier dispositivo."],
+      [119,3,1,"En Kubernetes, ¿qué es un Pod?",["Un archivo de configuración que describe la imagen base y las instrucciones para construir un contenedor","Un componente que expone aplicaciones al exterior con balanceo de carga y un nombre de red estable","La unidad mínima desplegable de Kubernetes: uno o más contenedores que comparten red y almacenamiento","Un servidor físico o virtual del clúster donde se ejecutan las cargas de trabajo de las aplicaciones"],2,"El Pod es el objeto más pequeño que Kubernetes programa; sus contenedores comparten dirección IP y volúmenes. El servidor es el nodo, y la exposición de red la hace un Service."],
+      [120,3,2,"¿Qué permite la migración en vivo (como vMotion o Live Migration) en un clúster de virtualización?",["Convertir una máquina virtual en un contenedor sin detener el servicio ni modificar su sistema operativo","Duplicar una máquina virtual apagada para crear una plantilla que luego se clone dentro del mismo host","Restaurar una máquina virtual desde una copia de respaldo en otra región tras reiniciarla por completo","Mover una máquina virtual en ejecución entre hosts físicos con una interrupción mínima o imperceptible del servicio"],3,"La migración en vivo transfiere la memoria y el estado de la VM entre hosts mientras sigue ejecutándose, lo que facilita el mantenimiento y el balanceo de carga sin tiempo de inactividad apreciable."],
+
+      // ==================== TEMA 4: FUNDAMENTOS DE SEGURIDAD DE HARDWARE INFORMÁTICO (121-160) ====================
+      [121,4,0,"¿Qué propiedad de la tríada CIA asegura que la información solo sea accesible para las personas o sistemas autorizados?",["Confidencialidad","Integridad de los datos","No repudio de las operaciones","Disponibilidad de los servicios"],0,"La confidencialidad impide la divulgación de la información a entidades no autorizadas, mediante controles de acceso y cifrado. La integridad y la disponibilidad son los otros dos pilares de la tríada, con objetivos distintos."],
+      [122,4,1,"Un administrador publica una imagen ISO junto con su valor hash SHA-256. Cuando el usuario compara el hash que calcula con el publicado, ¿qué propiedad está verificando principalmente?",["Confidencialidad, porque el hash impide que terceros lean el contenido","Autorización, porque el hash define qué usuarios pueden abrir el archivo","Integridad, porque cualquier modificación del archivo produciría un hash distinto","Disponibilidad, porque el hash asegura que el servidor siga en línea"],2,"Un hash criptográfico cambia ante cualquier alteración del archivo, por lo que permite detectar modificaciones, es decir, comprobar la integridad. El hash no oculta el contenido ni controla accesos."],
+      [123,4,0,"Un ataque de denegación de servicio distribuido deja inaccesible el sitio web de una universidad. ¿Qué pilar de la tríada CIA resulta afectado principalmente?",["Integridad de la información","Disponibilidad","Confidencialidad de los datos","Autenticidad de los usuarios"],1,"El objetivo de un ataque DDoS es impedir que los usuarios legítimos accedan al servicio, lo que vulnera la disponibilidad. No se accede ni se modifica necesariamente la información."],
+      [124,4,2,"Una empresa replica su base de datos en tres centros de datos para tolerar fallos. Desde la perspectiva de la tríada CIA, ¿cuál es el efecto más completo de esta decisión?",["Mejora la disponibilidad, pero amplía la superficie de exposición de la confidencialidad al existir más copias que proteger","Mejora la integridad de forma automática, porque varias copias garantizan que los datos nunca se corrompan","Reduce la disponibilidad, porque la sincronización entre réplicas impide atender solicitudes en paralelo","No afecta ningún pilar, ya que las réplicas son transparentes para la seguridad de la información"],0,"La redundancia aumenta la tolerancia a fallos, pero cada réplica adicional es un punto más que debe protegerse contra accesos indebidos. Además, la replicación puede propagar datos corruptos, por lo que no garantiza la integridad."],
+      [125,4,1,"¿Cuál de las siguientes medidas contribuye principalmente a la disponibilidad de un servicio crítico?",["Firma digital de los registros de auditoría generados por la aplicación","Balanceo de carga entre servidores redundantes","Autenticación multifactor para las cuentas de los administradores del sistema","Cifrado AES-256 de la base de datos almacenada en los discos del servidor"],1,"El balanceo de carga con servidores redundantes permite que el servicio siga operativo ante fallos o ataques. El cifrado y la autenticación multifactor protegen la confidencialidad, y la firma digital protege la integridad."],
+      [126,4,0,"¿Cuál es la definición correcta de integridad de la información?",["Garantía de que solo los usuarios autorizados pueden consultar el contenido de los datos","Garantía de que el emisor no pueda negar haber enviado el dato","Garantía de que los datos no se alteran sin autorización y se mantienen exactos","Garantía de que los datos están disponibles cuando los usuarios autorizados los solicitan"],2,"La integridad se refiere a la exactitud y completitud de los datos frente a modificaciones no autorizadas. Las demás opciones describen disponibilidad, confidencialidad y no repudio, respectivamente."],
+      [127,4,1,"¿Cuál es la diferencia entre autenticación y autorización en el control de acceso?",["La autenticación define qué recursos puede utilizar el usuario; la autorización verifica quién es realmente","Ambos términos son sinónimos y designan por igual la comprobación de la contraseña del usuario","La autenticación registra las acciones realizadas; la autorización las audita posteriormente en los registros","La autenticación verifica quién es el usuario; la autorización define qué recursos puede utilizar"],3,"Primero se autentica la identidad (por ejemplo, con contraseña o certificado) y luego se autoriza el acceso según los permisos asignados. El registro de acciones corresponde a la contabilidad o auditoría (accounting)."],
+      [128,4,2,"Una organización cifra sus discos con AES-256, pero pierde la clave y no mantiene una copia en custodia. ¿Qué pilar de la CIA resulta afectado de forma más directa, aunque la confidencialidad se conserve?",["Disponibilidad, porque los datos existen pero ya nadie autorizado puede acceder a ellos","Integridad, porque el texto cifrado difiere del contenido original almacenado","Confidencialidad, porque la pérdida de la clave expone el contenido a terceros","No repudio, porque la clave perdida impide demostrar la autoría de los datos"],0,"Sin la clave los datos son irrecuperables para los usuarios legítimos, lo que es una pérdida de disponibilidad. La confidencialidad no se ve comprometida porque nadie, tampoco un atacante, puede descifrarlos."],
+      [129,4,0,"¿Qué distingue a un gusano (worm) de un virus informático clásico?",["Cifra los archivos de la víctima y exige un pago en criptomonedas para devolver el acceso","Necesita que el usuario ejecute un archivo infectado para replicarse","Aparenta ser un programa legítimo para que el usuario lo instale voluntariamente en su equipo","Se propaga por sí mismo a través de la red, sin necesitar un archivo anfitrión"],3,"El gusano es autorreplicante y se difunde de forma autónoma aprovechando la conectividad y vulnerabilidades. Un virus clásico depende de un anfitrión y de que este se ejecute."],
+      [130,4,1,"Un usuario instala una utilidad gratuita que funciona como se anuncia, pero que además abre en segundo plano un acceso remoto no autorizado al equipo. ¿Qué tipo de malware es?",["Bomba lógica activada por una condición","Adware que muestra publicidad","Gusano de red autorreplicante","Troyano"],3,"Un troyano se presenta como software legítimo y oculta una funcionalidad maliciosa, como una puerta trasera. Un gusano se propaga solo, y una bomba lógica se activa ante una condición predefinida."],
+      [131,4,0,"¿Cuál es el comportamiento característico de un ransomware?",["Cifrar los datos de la víctima y exigir un rescate","Registrar las pulsaciones del teclado para robar contraseñas y credenciales","Mostrar publicidad no deseada en el navegador","Ocultar su presencia modificando componentes del núcleo del sistema operativo"],0,"El ransomware secuestra los datos mediante cifrado y pide un rescate. Las otras opciones describen un keylogger, un adware y un rootkit."],
+      [132,4,2,"En el modelo Cyber Kill Chain, ¿qué fase corresponde a la transmisión del artefacto malicioso hacia la víctima, por ejemplo mediante un correo con adjunto o una unidad USB?",["Armamentización (Weaponization)","Comando y control (C2)","Entrega (Delivery)","Instalación (Installation)"],2,"La entrega es el momento en que el atacante hace llegar la carga maliciosa al objetivo. La armamentización es la preparación previa del artefacto, y la instalación ocurre después de la explotación."],
+      [133,4,1,"¿Cuál es el orden de las fases clásicas de un ataque informático según la metodología de hacking ético?",["Obtención de acceso, reconocimiento, escaneo, mantenimiento del acceso y borrado de huellas","Reconocimiento, obtención de acceso, escaneo, borrado de huellas y mantenimiento del acceso","Escaneo, reconocimiento, mantenimiento del acceso, obtención de acceso y borrado de huellas","Reconocimiento, escaneo, obtención de acceso, mantenimiento del acceso y borrado de huellas"],3,"Primero se recopila información (reconocimiento), luego se identifican servicios y vulnerabilidades (escaneo), después se explota para obtener acceso, se mantiene dicho acceso y finalmente se eliminan rastros. Conocer esta secuencia permite ubicar controles defensivos en cada etapa."],
+      [134,4,0,"Un empleado recibe un correo que suplanta a su banco y le pide ingresar su usuario y clave en un enlace. ¿Qué tipo de ataque es este?",["Phishing","Inyección SQL","Envenenamiento de caché DNS","Ataque de fuerza bruta"],0,"El phishing es una técnica de ingeniería social que suplanta a una entidad de confianza para obtener credenciales o datos sensibles. Los demás ataques no se basan en engañar al usuario mediante un mensaje."],
+      [135,4,1,"¿Qué caracteriza a un ataque DDoS frente a uno de denegación de servicio (DoS) simple?",["El ataque se limita a explotar una vulnerabilidad del software del servidor desde un solo equipo","El tráfico malicioso proviene de múltiples equipos comprometidos y coordinados, generalmente una botnet","El ataque solo puede dirigirse a servidores web y no a otros servicios de red","El atacante intercepta y modifica las comunicaciones entre dos extremos legítimos de la red"],1,"La naturaleza distribuida del DDoS dificulta el filtrado por origen y multiplica el volumen de tráfico. Interceptar y modificar comunicaciones corresponde a un ataque de intermediario."],
+      [136,4,2,"En un ataque DDoS de reflexión y amplificación, ¿por qué se suelen aprovechar protocolos sin conexión como UDP?",["Porque la dirección IP de origen puede falsificarse y el servidor envía una respuesta mayor hacia la víctima","Porque UDP cifra las respuestas y los filtros de red no pueden inspeccionarlas ni bloquearlas","Porque UDP exige autenticación mutua, lo que sobrecarga la CPU del equipo de la víctima","Porque UDP garantiza entrega ordenada, lo que permite saturar el ancho de banda de la víctima"],0,"Al no existir handshake, el origen puede suplantarse y los servicios mal configurados responden con paquetes más grandes a la dirección falsificada. Defensas como el filtrado antispoofing (BCP 38) y la limitación de respuestas reducen este riesgo."],
+      [137,4,0,"¿Qué caracteriza al cifrado simétrico?",["Utiliza una clave pública para cifrar y una clave privada distinta para descifrar","Genera un resumen de longitud fija e irreversible","Elimina la necesidad de que las partes compartan algún secreto previamente","Utiliza la misma clave secreta para cifrar y para descifrar"],3,"En el cifrado simétrico ambas partes deben conocer la misma clave, lo que plantea el reto de distribuirla de forma segura. Es el caso de AES."],
+      [138,4,1,"¿En qué problema matemático se basa principalmente la seguridad del algoritmo RSA?",["La complejidad de las rondas de sustitución y permutación aplicadas a bloques de 128 bits en una red SPN","El problema del logaritmo discreto aplicado a curvas elípticas sobre campos finitos","La dificultad de invertir una función hash resistente a colisiones y preimagen","La dificultad de factorizar el producto de dos números primos muy grandes"],3,"RSA es un algoritmo asimétrico cuya seguridad depende de lo costoso que resulta factorizar el módulo público n. El logaritmo discreto en curvas elípticas sustenta a ECC y las rondas de sustitución y permutación describen a AES."],
+      [139,4,0,"¿Cuál es una propiedad esencial de una función hash criptográfica como SHA-256?",["Permite descifrar el mensaje con la clave privada del receptor","Es unidireccional: no es viable recuperar el mensaje a partir del resumen","Genera salidas de longitud variable proporcional al tamaño de la entrada procesada","Requiere una clave secreta compartida entre el emisor y el receptor del mensaje"],1,"Las funciones hash producen un resumen de longitud fija (256 bits en SHA-256) y son computacionalmente irreversibles. No usan claves ni sirven para descifrar."],
+      [140,4,2,"Al conectarse a un sitio HTTPS, el navegador valida su certificado digital. ¿Qué verificación es esencial para confiar en la identidad del sitio?",["Que el certificado esté cifrado con la clave simétrica de sesión que genera el navegador al iniciar la conexión","Que la dirección IP del servidor coincida con la dirección IP de la autoridad certificadora que lo emitió","Que la cadena de firmas llegue a una CA raíz de confianza y que el certificado esté vigente, no revocado y emitido para ese dominio","Que el certificado esté autofirmado por el administrador del propio sitio, pues eso prueba su identidad"],2,"En una PKI la confianza se establece mediante una cadena de certificados firmados que termina en una CA raíz incluida en el almacén del cliente, además de comprobar vigencia, revocación y nombre de dominio. Un certificado autofirmado no está respaldado por ninguna autoridad de confianza."],
+      [141,4,1,"¿Con qué clave se genera una firma digital y con cuál se verifica?",["Se genera y se verifica con la misma clave secreta compartida entre las partes","Se genera con la clave pública del firmante y se verifica con su clave privada","Se genera con la clave privada del firmante y se verifica con su clave pública","Se genera con la clave pública del receptor y se verifica con la clave privada del emisor"],2,"Solo el firmante posee su clave privada, por lo que cualquiera puede comprobar con la clave pública que el mensaje es auténtico e íntegro, y el firmante no puede repudiarlo. Compartir una clave secreta no ofrece no repudio."],
+      [142,4,0,"En un esquema asimétrico, Ana quiere enviar un mensaje confidencial a Beto. ¿Qué claves se emplean?",["Ana cifra con la clave privada de Beto y Beto descifra con su clave pública","Ana cifra con la clave pública de Beto y Beto descifra con su clave privada","Ana cifra con su clave privada y Beto descifra con la clave pública de Ana","Ana y Beto cifran y descifran ambos con una misma clave secreta compartida de antemano"],1,"Para confidencialidad se cifra con la clave pública del destinatario, de modo que solo quien posee la clave privada correspondiente pueda descifrar. Usar una clave compartida corresponde al cifrado simétrico."],
+      [143,4,1,"¿Cuál es el tamaño de bloque del algoritmo AES, con independencia de que la clave sea de 128, 192 o 256 bits?",["192 bits","64 bits","256 bits","128 bits"],3,"AES (Rijndael adoptado por el NIST) opera siempre sobre bloques de 128 bits; lo que varía con la longitud de clave es el número de rondas. Un bloque de 64 bits corresponde a algoritmos antiguos como DES o 3DES."],
+      [144,4,2,"En el almacenamiento seguro de contraseñas, ¿qué aporta añadir una sal (salt) única a cada contraseña antes de aplicar la función hash?",["Sustituye la función hash por un cifrado reversible con clave secreta guardada en el servidor","Permite recuperar la contraseña original si el usuario la olvida, descifrando el hash almacenado","Genera hashes distintos para contraseñas iguales e invalida las tablas precalculadas","Reduce la longitud del hash para ahorrar espacio en la base de datos"],2,"La sal aleatoria y única por usuario evita hashes repetidos y vuelve inútiles las tablas arcoíris. Debe combinarse con funciones lentas de derivación de claves como bcrypt, scrypt o Argon2."],
+      [145,4,0,"¿Cuál es la función principal de un firewall?",["Eliminar el malware ya instalado en los servidores","Cifrar los archivos almacenados en los equipos de la red local de la organización","Filtrar el tráfico entre redes según reglas de seguridad definidas","Asignar direcciones IP de forma dinámica a los dispositivos conectados a la red"],2,"Un firewall aplica una política de seguridad sobre el tráfico que cruza un límite de red. No sustituye al antivirus ni cumple funciones de DHCP o de cifrado de archivos."],
+      [146,4,1,"¿Qué distingue a un firewall con inspección de estado (stateful) de un filtro de paquetes simple?",["Evalúa cada paquete de forma aislada, únicamente por dirección IP y puerto, sin recordar nada previo","Funciona exclusivamente como proxy de aplicación y no puede filtrar por puertos ni por protocolos","Mantiene una tabla de conexiones y permite el tráfico de respuesta asociado a una sesión legítima ya establecida","Inspecciona solo el contenido de la capa de aplicación e ignora por completo el estado de la sesión"],2,"El firewall stateful registra el estado de cada conexión (por ejemplo, el handshake TCP) y decide con ese contexto. El filtrado simple trata cada paquete de forma independiente."],
+      [147,4,0,"¿Qué ofrece principalmente una VPN?",["Un túnel cifrado que protege la comunicación sobre una red pública","Un aumento garantizado de la velocidad de Internet","La eliminación de la necesidad de autenticar a los usuarios que se conectan de forma remota","Un filtro que bloquea el correo no deseado antes de que llegue al buzón de los usuarios"],0,"Una red privada virtual encapsula y cifra el tráfico para conservar su confidencialidad e integridad sobre redes no confiables. Normalmente requiere autenticar a los participantes y no acelera la conexión."],
+      [148,4,1,"¿Cuál es la diferencia principal entre un IDS y un IPS?",["El IDS detecta y alerta; el IPS, ubicado en línea, además puede bloquear el tráfico","El IDS filtra paquetes por direcciones IP; el IPS solo analiza el contenido de los correos","El IDS opera únicamente en equipos finales; el IPS opera solo en routers inalámbricos domésticos","El IDS bloquea el tráfico en línea; el IPS solo genera alertas pasivas"],0,"Un IDS es un sistema de detección (pasivo) que notifica, mientras que un IPS se coloca en el flujo del tráfico y puede descartar paquetes o cortar conexiones de forma automática."],
+      [149,4,2,"Para que un firewall de nueva generación (NGFW) pueda inspeccionar el contenido del tráfico HTTPS saliente, ¿qué técnica debe aplicar?",["Reemplazar TLS por IPsec en modo transporte entre el cliente y el servidor externo de destino","Inspección TLS: descifrar y volver a cifrar la sesión actuando como intermediario con un certificado de una CA corporativa que los clientes confían","Bloquear de forma permanente el puerto 443 para todos los equipos y servicios de la red interna","Leer el contenido directamente, porque TLS solo cifra los encabezados IP y no la carga útil del paquete"],1,"Como TLS cifra de extremo a extremo la carga útil, el NGFW solo puede analizarla si termina y reestablece la sesión con un certificado en el que el cliente confía. Esta práctica exige políticas claras por sus implicaciones de privacidad y rendimiento."],
+      [150,4,1,"En IPsec, ¿qué protocolo proporciona confidencialidad mediante cifrado, además de autenticación e integridad de los paquetes?",["ESP (Encapsulating Security Payload)","AH (Authentication Header), la cabecera de autenticación","IKE (Internet Key Exchange), el protocolo de negociación de claves","GRE (Generic Routing Encapsulation), el protocolo de encapsulado"],0,"ESP cifra la carga y ofrece autenticación e integridad. AH solo autentica y protege la integridad, sin cifrar, e IKE se encarga de negociar claves y asociaciones de seguridad."],
+      [151,4,0,"¿Qué es una zona desmilitarizada (DMZ) en una arquitectura de red?",["Un segmento aislado que aloja servicios accesibles desde Internet","Una red privada virtual cifrada que une de forma segura dos sedes de una organización","Un equipo que registra intrusiones sin bloquearlas","Una VLAN reservada exclusivamente para la administración de los conmutadores de red"],0,"La DMZ ubica servidores públicos (web, correo, DNS) en un segmento intermedio, separado de la red interna, de modo que si uno es comprometido el atacante no tenga acceso directo a la LAN interna."],
+      [152,4,1,"¿Qué distingue a una VPN de sitio a sitio de una VPN de acceso remoto?",["La de sitio a sitio solo funciona con IPsec; la de acceso remoto solo funciona con TLS, nunca con IPsec","La de sitio a sitio no cifra el tráfico entre las sedes conectadas; la de acceso remoto siempre lo cifra de extremo a extremo","La de sitio a sitio conecta dos redes completas mediante pasarelas; la de acceso remoto conecta a un usuario individual con la red","La de sitio a sitio exige instalar un cliente en cada equipo; la de acceso remoto solo usa routers dedicados"],2,"En sitio a sitio las pasarelas (routers o firewalls) establecen el túnel entre redes de forma transparente para los equipos. Ambas modalidades pueden usar IPsec o TLS y cifran el tráfico."],
+      [153,4,0,"¿Por qué el protocolo WEP se considera inseguro y obsoleto?",["Transmite todo el tráfico sin cifrar, igual que una red abierta, porque solo autentica a los clientes","Usa RC4 con vectores de inicialización de solo 24 bits, lo que permite recuperar la clave con pocas capturas de tráfico","Emplea AES con claves de 40 bits que ya fueron vulneradas por ataques de fuerza bruta en minutos","Solo funciona en la banda de 5 GHz, que es fácil de interferir con cualquier dispositivo cercano"],1,"WEP cifra con RC4, pero la reutilización de IV cortos y las debilidades del esquema permiten deducir la clave en poco tiempo. Fue reemplazado por WPA, WPA2 y WPA3."],
+      [154,4,1,"Un atacante instala un punto de acceso que replica el SSID de la red corporativa (evil twin). ¿Qué medida defensiva es más eficaz?",["Ocultar el SSID de la red corporativa para que no sea visible a los atacantes cercanos","Cambiar semanalmente el canal de radio del punto de acceso legítimo para evitar suplantaciones","Autenticación 802.1X con EAP en la que los clientes validen el certificado del servidor RADIUS","Filtrar por dirección MAC en el punto de acceso legítimo para admitir solo equipos conocidos"],2,"Con 802.1X y validación del certificado del servidor, un AP falso no puede autenticarse ante el cliente aunque copie el SSID. Ocultar el SSID, filtrar MAC o cambiar de canal no impiden la suplantación."],
+      [155,4,0,"¿Cuál es el protocolo de seguridad Wi-Fi más reciente y robusto, certificado por la Wi-Fi Alliance a partir de 2018?",["WPA con cifrado TKIP","WPA3","WEP con clave de 128 bits","WPA2-Personal con CCMP"],1,"WPA3 incorpora el handshake SAE, cifrado más robusto y protección de tramas de gestión. WEP, WPA y WPA2 son anteriores y presentan más limitaciones."],
+      [156,4,2,"¿Qué amenaza mitiga la protección de tramas de gestión (PMF, IEEE 802.11w), exigida en WPA3?",["La interferencia de radiofrecuencia que satura el espectro del canal de comunicación","La falsificación de tramas de desautenticación que expulsan a clientes legítimos de la red","La captura pasiva de tramas de datos ya cifradas con AES para analizarlas después","El análisis de contraseñas capturadas en el aire mediante ataques de diccionario fuera de línea"],1,"PMF autentica y protege las tramas de gestión, por lo que un atacante no puede forjar desautenticaciones ni disociaciones para desconectar clientes. La resistencia a diccionarios fuera de línea la aporta SAE, no PMF."],
+      [157,4,1,"¿Qué mejora de WPA3-Personal respecto a WPA2-PSK reduce el riesgo de ataques de diccionario fuera de línea?",["La eliminación de la contraseña, autenticando a los clientes únicamente por su dirección MAC","El handshake SAE, que exige interacción en línea en cada intento de contraseña","El mantenimiento del handshake de cuatro vías de WPA2 con claves precompartidas de mayor longitud","El uso de RC4 en lugar de AES, que acelera el cifrado"],1,"SAE (Simultaneous Authentication of Equals) impide verificar contraseñas contra un handshake capturado y protege sesiones pasadas aunque la contraseña se revele después. RC4 es un cifrado débil que WPA3 no emplea."],
+      [158,4,0,"¿Qué algoritmo de cifrado emplea WPA2 mediante el modo CCMP?",["RSA con claves de 2048 bits","RC4 con vectores de inicialización de 24 bits","DES con clave de 56 bits","AES"],3,"WPA2 usa AES en modo CCMP para confidencialidad e integridad. RC4 era usado por WEP y por TKIP en WPA, y RSA es asimétrico y no se usa para cifrar tramas Wi-Fi."],
+      [159,4,1,"¿Por qué ocultar el SSID y filtrar por dirección MAC son medidas insuficientes como control principal de seguridad?",["Porque los puntos de acceso modernos ignoran esas configuraciones y siempre las dejan desactivadas","Porque solo funcionan en la banda de 2.4 GHz y dejan de aplicarse en la banda de 5 GHz","Porque ambas medidas cifran el tráfico con RC4, ya vulnerable","Porque ambos datos viajan sin cifrar en las tramas y pueden suplantarse"],3,"El SSID aparece en tramas de gestión y las direcciones MAC se transmiten en claro, por lo que pueden descubrirse y falsificarse. Son controles complementarios, no sustitutos de WPA2 o WPA3."],
+      [160,4,0,"¿Qué configuración es la más recomendable para proteger una red Wi-Fi doméstica?",["Dejar activado WPS con PIN para conectar dispositivos nuevos","Mantener la contraseña y el usuario de administración por defecto del fabricante, ya que son valores públicamente conocidos para ese modelo","Dejar la red abierta y confiar solo en que los sitios visitados usen HTTPS en todo momento","Usar WPA3 (o WPA2 con AES), contraseña larga y credenciales de administración propias"],3,"Un cifrado moderno con una contraseña robusta y credenciales de administración propias reduce de forma significativa el riesgo de acceso no autorizado. WPS con PIN es una función con debilidades conocidas y una red abierta no cifra el tráfico inalámbrico."],
+
+      // ==================== TEMA 5: COMERCIO ELECTRÓNICO Y TECNOLOGÍAS EMERGENTES (161-200) ====================
+      [161,5,0,"¿Qué describe mejor el concepto de Internet de las cosas (IoT)?",["Conjunto de páginas web enlazadas que solo se consultan desde un navegador de escritorio","Red de servidores dedicados exclusivamente a guardar copias de seguridad de sitios web","Red de objetos físicos con sensores, software y conectividad que recopilan e intercambian datos por internet","Tecnología que sustituye el protocolo IP por conexiones directas entre computadoras personales"],2,"IoT conecta objetos cotidianos dotados de sensores, software y conectividad para que generen e intercambien datos. No se limita a páginas web ni a servidores de respaldo."],
+      [162,5,0,"En un sistema IoT, ¿cuál es la función principal de un sensor?",["Almacenar de forma permanente el historial de lecturas de todos los dispositivos conectados","Ejecutar una acción mecánica, como abrir una válvula, a partir de una orden recibida de la plataforma","Traducir mensajes entre protocolos distintos para enviarlos hacia la nube del proveedor","Medir una magnitud física, como temperatura o humedad, y convertirla en una señal procesable"],3,"El sensor capta una variable del entorno y la transforma en una señal que puede procesarse. La acción física corresponde al actuador, no al sensor."],
+      [163,5,1,"¿Qué característica define al protocolo MQTT?",["Usa un modelo de petición y respuesta directa entre cada sensor y cada cliente final","Funciona solo sobre redes celulares y exige una tarjeta SIM para cada mensaje enviado","Transmite video de alta definición mediante conexiones punto a punto sin intermediarios","Usa un modelo de publicación y suscripción mediante un broker intermediario, con mensajes ligeros y poca sobrecarga"],3,"MQTT desacopla a los publicadores de los suscriptores mediante un broker y tiene poca sobrecarga, ideal para dispositivos con recursos limitados. No exige redes celulares ni SIM."],
+      [164,5,0,"¿Qué componente de un sistema IoT convierte una orden digital en una acción física, como encender un motor?",["Sensor, que mide el entorno","Actuador, que ejecuta la acción física ordenada","Gateway, que une dos redes","Broker, que reparte mensajes"],1,"El actuador recibe una señal de control y produce un efecto físico, como mover, abrir o encender. El sensor mide, el gateway intermedia y el broker distribuye mensajes."],
+      [165,5,1,"¿Cuál afirmación sobre el protocolo CoAP es correcta?",["Es un protocolo de estilo REST para dispositivos restringidos que suele operar sobre UDP","Es un estándar de cifrado de disco que protege el firmware almacenado en el dispositivo","Es un protocolo de correo electrónico adaptado para enviar alertas desde los sensores","Es un protocolo de publicación y suscripción que obliga a mantener una conexión TCP permanente"],0,"CoAP ofrece una interacción tipo REST (GET, PUT, POST) ligera sobre UDP para nodos con pocos recursos. El modelo de publicación y suscripción con broker corresponde a MQTT."],
+      [166,5,0,"¿Qué papel cumple un gateway (pasarela) en una arquitectura IoT?",["Genera las claves criptográficas públicas y privadas de cada usuario de la aplicación","Almacena de forma definitiva los datos históricos de todos los dispositivos de la empresa","Mide variables del entorno y las transforma en señales para su posterior análisis","Conecta dispositivos de red local con la nube, traduciendo protocolos y preprocesando o filtrando datos"],3,"El gateway actúa de puente entre dispositivos con protocolos locales y redes externas o la nube, y puede preprocesar los datos. No mide variables ni reemplaza a la nube."],
+      [167,5,1,"¿Qué describe mejor a LoRaWAN en el contexto IoT?",["Una red inalámbrica de corto alcance que obliga a recargar los sensores cada día","Un protocolo de pagos que enlaza terminales de venta con los bancos de forma inmediata","Una red de fibra óptica de alta velocidad pensada para transmitir video en tiempo real","Una red de área amplia y bajo consumo, de largo alcance y baja tasa de datos por mensaje"],3,"LoRaWAN es una tecnología LPWAN que permite enviar pequeños paquetes a varios kilómetros con muy poca energía. No está pensada para transmitir video."],
+      [168,5,2,"Una cadena de tiendas desplegará miles de sensores IoT y quiere limitar el impacto de vulnerabilidades futuras. ¿Qué medida es más adecuada?",["Usar la misma contraseña de fábrica en todos los equipos para simplificar la administración","Asignar identidad y credenciales únicas por dispositivo y habilitar actualizaciones de firmware firmadas","Exponer el puerto de administración a internet para acceder más rápido a cada dispositivo","Desactivar el cifrado de las comunicaciones para reducir el consumo de energía de los sensores"],1,"Las credenciales únicas evitan que una sola clave comprometa toda la flota, y las actualizaciones firmadas permiten corregir fallos de forma segura. Las otras opciones amplían la superficie de ataque."],
+      [169,5,1,"¿Cuál es la principal ventaja de aplicar edge computing en una solución IoT?",["Garantizar que ningún dispositivo pueda ser atacado porque los datos nunca salen de la red","Aumentar la distancia de cobertura de las señales de radio emitidas por cada dispositivo","Eliminar la necesidad de sensores al procesar todas las variables en el centro de datos","Procesar los datos cerca de su origen reduce la latencia y el volumen enviado a la nube"],3,"Al procesar en el borde se obtienen respuestas más rápidas y se envía menos tráfico a la nube. No elimina los riesgos de seguridad ni cambia el alcance de la radio."],
+      [170,5,2,"En MQTT, ¿qué garantiza el nivel de calidad de servicio QoS 2?",["Que el mensaje se cifre de extremo a extremo mediante claves asimétricas","Que el mensaje se envíe como máximo una vez, sin confirmación de recepción","Que cada mensaje se entregue exactamente una vez, a costa de mayor sobrecarga y latencia en el intercambio","Que el mensaje se entregue al menos una vez, aceptando posibles duplicados"],2,"QoS 2 usa un intercambio de varios pasos para evitar pérdidas y duplicados, a costa de más tráfico y latencia. QoS 0 es como máximo una vez y QoS 1 es al menos una vez."],
+      [171,5,0,"¿Qué es el comercio móvil (m-commerce)?",["Venta exclusiva de teléfonos y accesorios en tiendas físicas autorizadas por el fabricante","Compra y venta de bienes, servicios o pagos, realizados desde teléfonos móviles o tabletas","Intercambio de mercancías entre empresas mediante documentos impresos y firmados a mano","Uso de computadoras de escritorio conectadas por cable para realizar compras en línea"],1,"El m-commerce abarca transacciones comerciales hechas desde teléfonos o tabletas, mediante apps, web móvil o billeteras. No se limita a vender dispositivos."],
+      [172,5,0,"¿Qué caracteriza a la tecnología NFC usada en pagos móviles?",["Transmisión satelital que permite pagar sin cobertura celular ni terminal de cobro","Comunicación inalámbrica de pocos centímetros entre el dispositivo y el terminal de cobro, sin contacto físico","Comunicación inalámbrica de varios kilómetros que no exige proximidad al terminal","Conexión por cable que obliga a insertar el teléfono en un lector especial"],1,"NFC opera a distancias de unos pocos centímetros, lo que permite pagar acercando el dispositivo al terminal. Esa corta distancia también reduce el riesgo de lecturas no deseadas."],
+      [173,5,1,"¿Qué distingue a una aplicación web progresiva (PWA)?",["Es un servicio de pagos que sustituye a las billeteras digitales emitidas por cada banco","Usa service workers y un manifiesto para funcionar sin conexión e instalarse en el dispositivo","Se programa solo en el lenguaje propio del sistema operativo y se distribuye únicamente en tiendas","Es una página web de diseño fijo que solo se visualiza bien en computadoras de escritorio"],1,"Una PWA es una aplicación web que, gracias a service workers y al manifiesto, puede cachear contenido, trabajar sin conexión e instalarse en la pantalla de inicio. No requiere distribución obligatoria por tiendas."],
+      [174,5,0,"¿Cómo se usa habitualmente un código QR en un pago móvil?",["El código reemplaza al cifrado y hace innecesaria la autenticación del usuario titular","El código activa una señal NFC que cobra de forma automática sin confirmación del titular","El teléfono escanea el código, con datos del comercio o del cobro, y se autoriza el pago","El código almacena el saldo del cliente y lo descuenta sin conexión a ningún servicio"],2,"El QR solo codifica información, como un enlace o datos de cobro, que la app lee con la cámara; el pago se autoriza después con la autenticación habitual. No guarda saldo ni evita la autenticación."],
+      [175,5,1,"¿Qué ventaja tiene una app nativa frente a una web responsiva?",["Acceso más completo al hardware, como cámara y sensores, y a las funciones del sistema operativo","Posicionamiento orgánico automático en buscadores sin necesidad de ninguna optimización","Un único código que se ejecuta en cualquier navegador sin pasar por tiendas de aplicaciones","Menor costo de desarrollo y mantenimiento al no requerir versiones para cada plataforma"],0,"Las apps nativas se desarrollan para un sistema operativo concreto y acceden mejor a cámara, sensores, NFC y notificaciones. Las ventajas de código único y menor costo corresponden a la web responsiva."],
+      [176,5,0,"¿Qué son las notificaciones push en una aplicación de comercio móvil?",["Actualizaciones de software que el usuario debe descargar de forma manual desde la tienda","Mensajes que el servidor envía al dispositivo, incluso cuando la app no está en uso","Ventanas publicitarias que el navegador genera sin permiso ni intervención del servidor","Correos masivos que solo se muestran cuando el usuario abre su buzón de entrada"],1,"Las notificaciones push las inicia el servidor y llegan al dispositivo aunque la aplicación no esté abierta, siempre que el usuario haya dado su permiso. Se usan para avisos de pedidos y promociones."],
+      [177,5,1,"En una billetera digital, ¿qué función cumple la tokenización de la tarjeta?",["Sustituye el número real por un token de uso restringido, así el comercio no recibe los datos originales","Convierte el saldo de la tarjeta en criptomonedas que se gastan fuera del sistema bancario","Permite compartir la tarjeta con otros usuarios sin que el banco lo detecte ni lo registre","Comprime los datos de la tarjeta para que ocupen menos espacio en la memoria del teléfono"],0,"La tokenización reemplaza el número de tarjeta por un identificador de uso restringido, lo que reduce el riesgo si el comercio sufre una filtración. No tiene relación con criptomonedas."],
+      [178,5,2,"En un pago NFC con tarjeta tokenizada, ¿por qué un criptograma interceptado no sirve para repetir la compra?",["Contiene el número completo de la tarjeta cifrado con una clave fija y compartida por todos los comercios","Caduca solo cuando el usuario cambia el PIN de desbloqueo de su teléfono móvil","Es dinámico y se genera para una sola transacción con una clave protegida en el dispositivo","Se almacena en el terminal del comercio, que lo reutiliza sin validarlo con el emisor"],2,"Cada transacción genera un criptograma único, ligado a un contador y a una clave que no sale del dispositivo, por lo que su reutilización es rechazada. Un valor fijo sería vulnerable a la repetición."],
+      [179,5,1,"¿Qué aporta la tecnología 5G al comercio móvil?",["Cifrado automático que hace innecesarios los certificados digitales en las aplicaciones","Menor latencia y mayor capacidad de conexiones, útil para video y realidad aumentada","Cobertura garantizada en cualquier zona sin importar la infraestructura de antenas","Eliminación total de la necesidad de autenticar al usuario durante las compras"],1,"5G mejora la latencia, el ancho de banda y la densidad de dispositivos, lo que favorece experiencias ricas en el móvil. No sustituye la autenticación ni los certificados."],
+      [180,5,2,"¿Qué ventaja ofrece 3-D Secure 2 en compras móviles frente a su versión inicial?",["Obliga a redirigir siempre al usuario a una página bancaria con una clave escrita a mano","Elimina la responsabilidad del emisor en las transacciones sospechosas del titular","Reemplaza la autenticación por una contraseña estática única válida en todos los comercios","Envía datos del dispositivo y de la compra al emisor para autenticar según el riesgo"],3,"3-D Secure 2 permite una autenticación basada en riesgo con datos contextuales, de modo que muchas compras se aprueban sin desafío y las de riesgo piden un factor adicional. No usa contraseñas estáticas universales."],
+      [181,5,0,"¿Qué es una blockchain?",["Registro distribuido en el que los bloques de transacciones se enlazan mediante criptografía","Protocolo de correo que cifra los mensajes entre dos servidores de confianza","Programa antivirus que bloquea transacciones sospechosas dentro de la red bancaria","Base de datos central administrada por una sola entidad que valida todo cambio realizado por los usuarios"],0,"Una blockchain es un libro mayor compartido entre muchos nodos, donde cada bloque incluye el hash del anterior. A diferencia de una base de datos central, no depende de un único administrador."],
+      [182,5,0,"¿Qué propiedad tiene una función hash criptográfica?",["Permite recuperar los datos originales a partir del resumen mediante una clave secreta","Asigna el mismo resumen a cualquier entrada para facilitar la verificación de datos","Genera un resumen cuya longitud crece en proporción al tamaño del archivo original procesado","Produce un resumen de longitud fija, y un cambio mínimo en la entrada altera por completo el resultado"],3,"Un hash produce siempre una salida de tamaño fijo y es muy sensible a cambios en la entrada, además de unidireccional. Esto permite detectar manipulaciones en los bloques."],
+      [183,5,1,"En una blockchain con prueba de trabajo (PoW), ¿cómo se decide quién propone el siguiente bloque?",["Los mineros compiten resolviendo un problema computacional y el ganador propone el bloque","Los nodos sortean la propuesta entre los usuarios con mayor antigüedad y reputación acumulada en la red","Un administrador central aprueba cada bloque después de revisar las transacciones","Los validadores son elegidos según la cantidad de monedas que bloquean como garantía"],0,"En PoW los mineros buscan un valor (nonce) cuyo hash cumpla una condición de dificultad; quien lo halla primero propone el bloque. La selección por monedas en garantía corresponde a PoS."],
+      [184,5,0,"¿Qué es una criptomoneda como Bitcoin?",["Una moneda física emitida por un banco central con respaldo en reservas de oro","Un saldo en cuenta bancaria que solo puede gastarse en comercios de un mismo país y banco","Un programa que genera tarjetas de crédito virtuales para pagos únicos en línea","Un activo digital que usa criptografía y un registro descentralizado, sin emisor central"],3,"Las criptomonedas son activos digitales cuyas transacciones se validan en una red descentralizada mediante criptografía. No las emite un banco central ni dependen de una cuenta bancaria."],
+      [185,5,1,"¿Cómo se selecciona a quien propone bloques en un mecanismo de prueba de participación (PoS)?",["Se premia a quien resuelva primero un acertijo que exige gran potencia de cálculo en equipos especializados","Se elige al participante cuyo equipo tenga mayor capacidad de almacenamiento en disco","Se eligen validadores en función de la cantidad de monedas que han puesto en garantía","Se designa al nodo que tenga más conexiones físicas a internet dentro de la red"],2,"En PoS los validadores arriesgan monedas como garantía y pueden perderlas si actúan mal, lo que consume mucha menos energía que PoW. La competencia de cálculo es característica de PoW."],
+      [186,5,0,"¿Por qué se considera inmutable un registro blockchain?",["Porque ningún nodo tiene permitido leer los bloques que ya fueron confirmados","Porque los bloques se guardan en un único servidor protegido físicamente por el administrador","Porque los datos se cifran con una clave que solo conoce el creador de la red","Alterar un bloque cambia su hash y el de los siguientes, y los nodos rechazan la cadena"],3,"Cada bloque contiene el hash del anterior, así que modificar uno obliga a recalcular toda la cadena posterior y convencer a la mayoría de nodos. Por eso es prácticamente imposible, aunque no absolutamente."],
+      [187,5,1,"¿Qué es un contrato inteligente (smart contract)?",["Aplicación de mensajería que notifica a las partes cuando vence un pago pendiente","Algoritmo de compresión que reduce el tamaño de los bloques antes de propagarlos","Código en la blockchain que ejecuta acuerdos automáticamente al cumplirse sus condiciones","Documento legal en papel firmado ante notario y escaneado para subirlo a la red como respaldo digital"],2,"Un contrato inteligente es un programa desplegado en la cadena que se ejecuta de forma automática y verificable al cumplirse las condiciones programadas. No es un documento legal ni un algoritmo de compresión."],
+      [188,5,2,"¿Qué riesgo plantea un ataque del 51% en una blockchain con PoW?",["Permite crear monedas ilimitadas modificando las reglas de emisión sin acuerdo de los nodos","Quien domina la mayoría del cómputo podría reescribir transacciones recientes y hacer doble gasto","Permite descifrar las claves privadas de todos los usuarios a partir de sus direcciones públicas","Permite borrar cualquier transacción antigua desde el primer bloque sin ser detectado por ningún nodo"],1,"Con la mayoría del poder de minado se puede construir una cadena alternativa más larga y revertir transacciones recientes, lo que habilita el doble gasto. No permite robar claves ni cambiar las reglas del protocolo."],
+      [189,5,1,"¿Qué diferencia a una blockchain privada (con permisos) de una pública?",["La privada solo almacena criptomonedas, mientras que la pública almacena documentos","La pública requiere aprobación del propietario y la privada admite a cualquier usuario","La privada no emplea criptografía, mientras que la pública sí la utiliza en cada una de sus transacciones","En la privada solo participan entidades autorizadas; en la pública, cualquiera puede unirse"],3,"El control de acceso es la diferencia clave: en las privadas o de consorcio solo participan miembros autorizados, y en las públicas no se necesita permiso. Ambas usan criptografía y pueden guardar distintos tipos de datos."],
+      [190,5,2,"¿Qué problema resuelven los oráculos en los contratos inteligentes?",["Aportan datos externos a la cadena, como precios o estados de envío, que el contrato no obtiene solo","Garantizan que el código del contrato pueda modificarse libremente después de desplegado","Reemplazan el consenso entre nodos para acelerar la confirmación de los bloques y reducir las comisiones de la red","Cifran el contenido de cada bloque para que ningún nodo pueda leerlo"],0,"Los contratos inteligentes no pueden consultar por sí mismos información fuera de la cadena, por lo que necesitan oráculos que la aporten. Esto constituye una limitación y un punto de confianza adicional."],
+      [191,5,0,"¿Qué es una estrategia omnicanal en el comercio electrónico?",["Integrar canales físicos y digitales para ofrecer una experiencia coherente al cliente","Separar cada canal con inventarios y datos de clientes independientes","Reemplazar todas las tiendas físicas por una única aplicación móvil","Vender solo por un canal para simplificar la operación de la empresa y reducir los costos de personal"],0,"El enfoque omnicanal unifica tienda, web, app y redes para que el cliente tenga una experiencia continua. Separar los canales corresponde a un enfoque multicanal."],
+      [192,5,0,"¿Cuál es el uso principal de un chatbot en una tienda en línea?",["Atender consultas de clientes mediante conversación automatizada, en cualquier horario","Cifrar los datos de las tarjetas almacenadas en el servidor de la tienda y generar sus claves de acceso","Transportar los paquetes hasta el domicilio del cliente de forma autónoma","Calcular los impuestos de cada pedido de manera oficial ante la autoridad fiscal"],0,"Un chatbot simula una conversación para resolver dudas, dar seguimiento a pedidos y orientar compras sin intervención humana inmediata. No realiza tareas fiscales, logísticas ni de cifrado."],
+      [193,5,1,"¿Cómo se aplica la realidad aumentada (RA) en el comercio electrónico?",["Sumerge al usuario en un entorno totalmente virtual que sustituye por completo su entorno real","Reemplaza el catálogo con fotografías por descripciones leídas en voz alta","Superpone objetos virtuales sobre la vista real, por ejemplo para ver un mueble en la sala","Rastrea la ubicación del paquete en un mapa mientras se encuentra en tránsito"],2,"La RA añade elementos digitales a la imagen del mundo real captada por la cámara, lo que ayuda a decidir la compra. El entorno totalmente virtual corresponde a la realidad virtual."],
+      [194,5,0,"¿Qué es el comercio social (social commerce)?",["Publicar anuncios impresos en tiendas con códigos de descuento","Cobrar comisiones por mostrar el logotipo de la marca en redes","Descubrir y comprar productos directamente dentro de una red social","Vender únicamente a personas que forman parte de la familia del vendedor"],2,"El comercio social integra el proceso de compra en las plataformas sociales, desde el descubrimiento hasta el pago. No se limita a publicidad ni a ventas entre conocidos."],
+      [195,5,1,"¿Qué diferencia a un marketplace de una tienda D2C (directo al consumidor)?",["En el marketplace varios vendedores ofrecen en una plataforma; en D2C la marca vende por su canal","El marketplace es de un solo vendedor y el D2C reúne a muchos vendedores externos en una misma plataforma","El marketplace no cobra comisiones y el D2C siempre las cobra a la marca","El marketplace solo opera entre empresas y el D2C exclusivamente entre particulares y comunidades"],0,"Un marketplace es una plataforma intermediaria con múltiples vendedores terceros, mientras que en D2C la marca vende directamente y controla la relación con el cliente. Las demás opciones invierten o inventan las diferencias."],
+      [196,5,0,"¿Qué modelo describe una plataforma donde particulares venden artículos de segunda mano a otros particulares?",["D2C (directo al consumidor)","C2C (consumidor a consumidor)","B2G (empresa a gobierno central)","B2B (empresa a empresa)"],1,"En C2C ambas partes son consumidores y la plataforma solo facilita la transacción. En D2C la vendedora es una marca, no un particular."],
+      [197,5,1,"¿Para qué sirve el análisis de big data en una tienda en línea?",["Analizar grandes volúmenes de datos de navegación y compra para segmentar y prever demanda","Garantizar que el precio de los productos sea el mismo en todos los países","Reducir el tamaño de las imágenes del catálogo para que carguen más rápido en dispositivos móviles","Sustituir el servidor web para que la tienda funcione sin conexión a internet"],0,"El big data permite procesar volúmenes grandes y variados de datos, como clics y compras, para segmentar, recomendar y predecir demanda. No es una técnica de compresión ni de hospedaje."],
+      [198,5,2,"Una tienda usa IA para personalizar ofertas. ¿Qué principio de protección de datos conviene aplicar?",["Ocultar el uso de algoritmos para no generar desconfianza en los clientes","Almacenar todo dato disponible del cliente por si resulta útil en el futuro","Recopilar solo los datos necesarios para la finalidad declarada, con consentimiento informado","Ceder los perfiles a terceros sin avisar para financiar el sistema de recomendaciones de la tienda en línea"],2,"La minimización de datos, la finalidad definida y el consentimiento informado permiten personalizar con IA respetando la privacidad. Acumular datos o ceder perfiles sin avisar contradice las buenas prácticas y la normativa."],
+      [199,5,1,"¿Qué práctica es coherente con un comercio electrónico sostenible?",["Aumentar los envíos fraccionados para entregar cada artículo por separado","Usar empaques voluminosos que simplifiquen el almacenamiento aunque generen más residuos","Optimizar empaques y rutas de entrega para reducir residuos y emisiones del transporte","Evitar medir el impacto ambiental para no complicar la operación logística"],2,"Reducir material de empaque y optimizar rutas disminuye residuos y emisiones del transporte. Fraccionar envíos o empacar en exceso aumentan el impacto ambiental."],
+      [200,5,2,"¿Qué requisito técnico es clave para ofrecer comprar en línea y recoger en tienda dentro de una estrategia omnicanal?",["Exigir al cliente que consulte la disponibilidad llamando por teléfono a la tienda","Inventario unificado y actualizado en tiempo real entre la tienda física y el canal digital","Catálogos distintos para cada canal con precios y existencias gestionados por separado en cada sucursal","Un servidor por sucursal sin sincronización para evitar fallos en la conexión central"],1,"Sin un inventario integrado y actualizado, el cliente podría comprar en línea un artículo que ya no hay en la tienda. La integración de datos entre canales es la base del modelo omnicanal."]
+    ];
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      config: {
+        topic: "all",
+        diff: "all",
+        mode: "study", // "study" | "exam"
+        count: "20",   // "10" | "20" | "40" | "all"
+        order: "random" // "random" | "sequential"
+      },
+      deck: [],
+      currentIndex: 0,
+      answers: [], // { question, selected, isCorrect }
+      score: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      answeredCurrent: false,
+      reviewFilter: "all"
+    };
+
+    // =========================================================================
+    // REFERENCIAS DEL DOM
+    // =========================================================================
+    const el = {
+      screenStart: document.getElementById("screen-start"),
+      screenGame: document.getElementById("screen-game"),
+      screenResults: document.getElementById("screen-results"),
+      selectTopic: document.getElementById("select-topic"),
+      availableCount: document.getElementById("available-count"),
+      startSummary: document.getElementById("start-summary"),
+      btnStart: document.getElementById("btn-start"),
+      btnBackMenu: document.getElementById("btn-back-menu"),
+      gameModeBadge: document.getElementById("game-mode-badge"),
+      statProgress: document.getElementById("stat-progress"),
+      statStudyMetrics: document.getElementById("stat-study-metrics"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      statStreak: document.getElementById("stat-streak"),
+      statScore: document.getElementById("stat-score"),
+      progressBar: document.getElementById("progress-bar"),
+      qTopicBadge: document.getElementById("q-topic-badge"),
+      qOfficialNum: document.getElementById("q-official-num"),
+      qDiffBadge: document.getElementById("q-diff-badge"),
+      qText: document.getElementById("q-text"),
+      optionsContainer: document.getElementById("options-container"),
+      justificationBox: document.getElementById("justification-box"),
+      justIcon: document.getElementById("just-icon"),
+      justTitle: document.getElementById("just-title"),
+      justText: document.getElementById("just-text"),
+      btnNext: document.getElementById("btn-next"),
+      btnNextLabel: document.getElementById("btn-next-label"),
+      resGrade: document.getElementById("res-grade"),
+      resTitle: document.getElementById("res-title"),
+      resSubtitle: document.getElementById("res-subtitle"),
+      resPercent: document.getElementById("res-percent"),
+      resCorrect: document.getElementById("res-correct"),
+      resScore: document.getElementById("res-score"),
+      resStreak: document.getElementById("res-streak"),
+      btnRetryMissed: document.getElementById("btn-retry-missed"),
+      btnRetryMissedLabel: document.getElementById("btn-retry-missed-label"),
+      btnNewGame: document.getElementById("btn-new-game"),
+      reviewList: document.getElementById("review-list"),
+      modalConfirm: document.getElementById("modal-confirm"),
+      modalCancel: document.getElementById("modal-cancel"),
+      modalConfirmOk: document.getElementById("modal-confirm-ok")
+    };
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        const matchTopic = state.config.topic === "all" || q[1] === Number(state.config.topic);
+        const matchDiff = state.config.diff === "all" || q[2] === Number(state.config.diff);
+        return matchTopic && matchDiff;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(name) {
+      el.screenStart.classList.add("hidden");
+      el.screenGame.classList.add("hidden");
+      el.screenResults.classList.add("hidden");
+      if (name === "start") el.screenStart.classList.remove("hidden");
+      if (name === "game") el.screenGame.classList.remove("hidden");
+      if (name === "results") el.screenResults.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN INICIAL
+    // =========================================================================
+    function updateStartSummary() {
+      const filtered = getFilteredQuestions();
+      const totalAvail = filtered.length;
+      el.availableCount.textContent = totalAvail;
+
+      const requested = state.config.count === "all" ? totalAvail : Math.min(Number(state.config.count), totalAvail);
+      const modeLabel = state.config.mode === "study" ? "Modo Estudio" : "Modo Examen";
+      const orderLabel = state.config.order === "random" ? "orden aleatorio" : "orden secuencial";
+
+      el.startSummary.innerHTML = `Se jugarán <strong class="text-white">${requested} preguntas</strong> en <strong class="text-blue-400">${modeLabel}</strong> (${orderLabel}).`;
+      el.btnStart.disabled = totalAvail === 0;
+    }
+
+    function bindConfigEvents() {
+      el.selectTopic.addEventListener("change", (e) => {
+        state.config.topic = e.target.value;
+        updateStartSummary();
+      });
+
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.config.diff = btn.dataset.diff;
+          document.querySelectorAll(".diff-btn").forEach(b => {
+            b.className = "diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50";
+          });
+          btn.className = "diff-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20";
+          updateStartSummary();
+        });
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.config.mode = btn.dataset.mode;
+          document.querySelectorAll(".mode-btn").forEach(b => {
+            b.className = "mode-btn text-left p-4 rounded-xl border-2 transition border-slate-700 bg-slate-900/70 hover:border-slate-600";
+          });
+          btn.className = "mode-btn text-left p-4 rounded-xl border-2 transition border-blue-500 bg-blue-500/10";
+          updateStartSummary();
+        });
+      });
+
+      document.querySelectorAll(".count-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.config.count = btn.dataset.count;
+          document.querySelectorAll(".count-btn").forEach(b => {
+            b.className = "count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50";
+          });
+          btn.className = "count-btn px-3 py-2.5 rounded-xl text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20";
+          updateStartSummary();
+        });
+      });
+
+      document.querySelectorAll(".order-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.config.order = btn.dataset.order;
+          document.querySelectorAll(".order-btn").forEach(b => {
+            b.className = "order-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition bg-slate-900 text-slate-300 border-slate-700 hover:border-blue-500/50";
+          });
+          btn.className = "order-btn px-4 py-2.5 rounded-xl text-sm font-semibold border transition bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20";
+          updateStartSummary();
+        });
+      });
+
+      el.btnStart.addEventListener("click", () => startNewGame());
+    }
+
+    // =========================================================================
+    // LÓGICA DEL JUEGO
+    // =========================================================================
+    function startNewGame(customDeck = null) {
+      let pool = customDeck ? [...customDeck] : getFilteredQuestions();
+      if (!customDeck) {
+        if (state.config.order === "random") pool = shuffleArray(pool);
+        if (state.config.count !== "all") {
+          pool = pool.slice(0, Number(state.config.count));
+        }
+      } else {
+        pool = shuffleArray(pool);
+      }
+
+      state.deck = pool;
+      state.currentIndex = 0;
+      state.answers = [];
+      state.score = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.answeredCurrent = false;
+
+      el.gameModeBadge.textContent = state.config.mode === "study" ? "Modo Estudio" : "Modo Examen";
+      el.statStudyMetrics.classList.toggle("hidden", state.config.mode === "exam");
+
+      showScreen("game");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.currentIndex];
+      const total = state.deck.length;
+      state.answeredCurrent = false;
+
+      // Estadísticas y barra
+      el.statProgress.textContent = `${state.currentIndex + 1} / ${total}`;
+      el.statCorrect.textContent = state.correctCount;
+      el.statWrong.textContent = state.wrongCount;
+      el.statStreak.textContent = state.streak;
+      el.statScore.textContent = state.score;
+      el.progressBar.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Etiquetas
+      el.qTopicBadge.textContent = TOPICS[q[1]];
+      el.qOfficialNum.textContent = `Pregunta #${q[0]}`;
+      const diff = DIFFS[q[2]];
+      el.qDiffBadge.textContent = diff.label;
+      el.qDiffBadge.className = `px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${diff.cls}`;
+
+      // Enunciado
+      el.qText.textContent = q[3];
+
+      // Ocultar justificación y deshabilitar botón siguiente
+      el.justificationBox.classList.add("hidden");
+      el.btnNext.disabled = true;
+      el.btnNextLabel.textContent = state.currentIndex === total - 1 ? "Ver resultados" : "Siguiente pregunta";
+
+      // Renderizar opciones A-D
+      el.optionsContainer.innerHTML = "";
+      q[4].forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.idx = idx;
+        btn.className = "option-btn w-full text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/70 hover:bg-slate-800/90 hover:border-blue-500/60 transition-all flex items-start gap-3.5 group";
+        btn.innerHTML = `
+          <span class="opt-letter w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base text-slate-100 leading-snug pt-0.5">${optText}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(idx));
+        el.optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.deck[state.currentIndex];
+      const correctIdx = q[5];
+      const isCorrect = selectedIdx === correctIdx;
+
+      // Actualizar métricas
+      if (isCorrect) {
+        state.correctCount++;
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const diffBonus = q[2] === 2 ? 150 : q[2] === 1 ? 120 : 100;
+        state.score += diffBonus + Math.min(state.streak - 1, 5) * 10;
+      } else {
+        state.wrongCount++;
+        state.streak = 0;
+      }
+
+      state.answers.push({ question: q, selected: selectedIdx, isCorrect });
+
+      // Actualizar contadores visibles
+      el.statCorrect.textContent = state.correctCount;
+      el.statWrong.textContent = state.wrongCount;
+      el.statStreak.textContent = state.streak;
+      el.statScore.textContent = state.config.mode === "study" ? state.score : "—";
+
+      const buttons = el.optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-800/90", "hover:border-blue-500/60");
+        const letterEl = btn.querySelector(".opt-letter");
+
+        if (state.config.mode === "study") {
+          if (idx === correctIdx) {
+            btn.classList.remove("border-slate-700/80", "bg-slate-900/70");
+            btn.classList.add("border-emerald-500", "bg-emerald-500/15");
+            letterEl.className = "opt-letter w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm flex items-center justify-center shrink-0";
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.remove("border-slate-700/80", "bg-slate-900/70");
+            btn.classList.add("border-rose-500", "bg-rose-500/15");
+            letterEl.className = "opt-letter w-8 h-8 rounded-lg bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0";
+          } else {
+            btn.classList.add("opacity-50");
+          }
+        } else {
+          // Modo Examen: solo resalta la opción elegida sin revelar si es correcta
+          if (idx === selectedIdx) {
+            btn.classList.remove("border-slate-700/80", "bg-slate-900/70");
+            btn.classList.add("border-blue-500", "bg-blue-500/20");
+            letterEl.className = "opt-letter w-8 h-8 rounded-lg bg-blue-500 text-white font-bold text-sm flex items-center justify-center shrink-0";
+          } else {
+            btn.classList.add("opacity-55");
+          }
+        }
+      });
+
+      // Mostrar justificación en Modo Estudio
+      if (state.config.mode === "study") {
+        el.justificationBox.classList.remove("hidden", "border-emerald-500/40", "bg-emerald-500/10", "border-rose-500/40", "bg-rose-500/10");
+        if (isCorrect) {
+          el.justificationBox.classList.add("border-emerald-500/40", "bg-emerald-500/10");
+          el.justIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          el.justTitle.textContent = `¡Correcto! (${LETTERS[correctIdx]})`;
+          el.justTitle.className = "text-sm font-bold text-emerald-300";
+        } else {
+          el.justificationBox.classList.add("border-rose-500/40", "bg-rose-500/10");
+          el.justIcon.innerHTML = `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          el.justTitle.textContent = `Incorrecto — La respuesta correcta es ${LETTERS[correctIdx]}`;
+          el.justTitle.className = "text-sm font-bold text-rose-300";
+        }
+        el.justText.textContent = q[6];
+      }
+
+      el.btnNext.disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!state.answeredCurrent) return;
+      if (state.currentIndex < state.deck.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // =========================================================================
+    // PANTALLA DE RESULTADOS
+    // =========================================================================
+    function showResults() {
+      const total = state.answers.length;
+      const pct = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+      // Escala universitaria panameña (UP)
+      let grade = "F";
+      let title = "Sigue practicando";
+      if (pct >= 91) { grade = "A"; title = "¡Excelente dominio!"; }
+      else if (pct >= 81) { grade = "B"; title = "¡Muy buen trabajo!"; }
+      else if (pct >= 71) { grade = "C"; title = "¡Buen desempeño!"; }
+      else if (pct >= 61) { grade = "D"; title = "Puedes mejorar repasando"; }
+
+      el.resGrade.textContent = grade;
+      el.resTitle.textContent = title;
+      el.resSubtitle.textContent = state.config.mode === "exam"
+        ? "Resultado final del Modo Examen. Revisa cada pregunta abajo."
+        : "Has completado la ronda en Modo Estudio.";
+
+      el.resPercent.textContent = `${pct}%`;
+      el.resCorrect.textContent = `${state.correctCount} / ${total}`;
+      el.resScore.textContent = state.score;
+      el.resStreak.textContent = state.maxStreak;
+
+      const missed = state.answers.filter(a => !a.isCorrect);
+      if (missed.length > 0) {
+        el.btnRetryMissed.classList.remove("hidden");
+        el.btnRetryMissedLabel.textContent = `Repasar preguntas falladas (${missed.length})`;
+      } else {
+        el.btnRetryMissed.classList.add("hidden");
+      }
+
+      state.reviewFilter = "all";
+      updateReviewFilterButtons();
+      renderReviewList();
+      showScreen("results");
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+        const active = btn.dataset.revFilter === state.reviewFilter;
+        btn.className = active
+          ? "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white"
+          : "rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+    }
+
+    function renderReviewList() {
+      const items = state.answers.filter(a => {
+        if (state.reviewFilter === "wrong") return !a.isCorrect;
+        if (state.reviewFilter === "correct") return a.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        el.reviewList.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">No hay preguntas en esta categoría.</p>`;
+        return;
+      }
+
+      el.reviewList.innerHTML = "";
+      items.forEach((item) => {
+        const q = item.question;
+        const diff = DIFFS[q[2]];
+        const details = document.createElement("details");
+        details.className = `rounded-xl border ${item.isCorrect ? "border-emerald-500/25 bg-emerald-500/5" : "border-rose-500/30 bg-rose-500/5"} overflow-hidden`;
+        details.innerHTML = `
+          <summary class="cursor-pointer p-4 flex items-start justify-between gap-3 select-none hover:bg-slate-800/40 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${item.isCorrect ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">
+                ${item.isCorrect ? "✓" : "✕"}
+              </span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-xs font-semibold text-slate-400">#${q[0]} · ${TOPICS[q[1]]}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${diff.cls}">${diff.label}</span>
+                </div>
+                <p class="text-sm font-semibold text-white leading-snug">${q[3]}</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t border-slate-800/70 space-y-2.5 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                <span class="text-xs text-slate-400 block mb-0.5">Tu respuesta:</span>
+                <span class="font-semibold ${item.isCorrect ? "text-emerald-300" : "text-rose-300"}">${LETTERS[item.selected]}) ${q[4][item.selected]}</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
+                <span class="text-xs text-slate-400 block mb-0.5">Respuesta correcta:</span>
+                <span class="font-semibold text-emerald-300">${LETTERS[q[5]]}) ${q[4][q[5]]}</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 text-slate-200 leading-relaxed">
+              <span class="text-xs font-bold text-blue-300 uppercase tracking-wider block mb-1">Justificación oficial</span>
+              ${q[6]}
+            </div>
+          </div>
+        `;
+        el.reviewList.appendChild(details);
+      });
+    }
+
+    // =========================================================================
+    // EVENTOS GLOBALES Y ATAJOS DE TECLADO
+    // =========================================================================
+    el.btnNext.addEventListener("click", nextQuestion);
+
+    el.btnBackMenu.addEventListener("click", () => {
+      el.modalConfirm.classList.remove("hidden");
+    });
+
+    el.modalCancel.addEventListener("click", () => {
+      el.modalConfirm.classList.add("hidden");
+    });
+
+    el.modalConfirmOk.addEventListener("click", () => {
+      el.modalConfirm.classList.add("hidden");
+      showScreen("start");
+    });
+
+    el.btnNewGame.addEventListener("click", () => showScreen("start"));
+
+    el.btnRetryMissed.addEventListener("click", () => {
+      const missedQuestions = state.answers.filter(a => !a.isCorrect).map(a => a.question);
+      if (missedQuestions.length > 0) {
+        startNewGame(missedQuestions);
+      }
+    });
+
+    document.querySelectorAll(".rev-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.dataset.revFilter;
+        updateReviewFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    // Atajos de teclado durante el juego
+    document.addEventListener("keydown", (e) => {
+      if (el.screenGame.classList.contains("hidden") || !el.modalConfirm.classList.contains("hidden")) return;
+      const key = e.key.toUpperCase();
+      if (!state.answeredCurrent) {
+        const idx = LETTERS.indexOf(key);
+        if (idx !== -1) selectOption(idx);
+        if (["1", "2", "3", "4"].includes(e.key)) selectOption(Number(e.key) - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Inicializar
+    bindConfigEvents();
+    updateStartSummary();
+  </script>
+</body>
+</html>
